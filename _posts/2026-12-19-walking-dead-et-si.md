@@ -13,7 +13,7 @@ Sauf que la question mérite mieux qu'un haussement d'épaules. Alors je l'ai pr
 
 > **Méthode, en toute transparence.** Je ne suis pas biologiste. La bio, c'est pas mon domaine. J'ai creusé le sujet avec une IA : elle m'a sorti les papiers, les études, les essais cliniques, j'ai lu, j'ai recoupé, et je te raconte ça avec mes mots. Tout ce que j'affirme ici est sourcé en bas de page. S'il reste une approximation, elle est pour moi.
 
-Réponse courte : le mort-vivant, non. Le virus qui rend fou et qui mord, oui, mais il existe déjà et il s'appelle la rage. Et entre les deux, il y a une chose que personne n'attendait : pendant qu'on rigole sur les zombies, en 2026 on a commencé à tester chez l'humain un virus qui livre un interrupteur dans le cerveau et une pilule qui appuie dessus. On y revient plus bas.
+Réponse courte : le mort-vivant, non. Le virus qui rend fou et qui mord, oui, mais il existe déjà et il s'appelle la rage. Et entre les deux, il y a une chose que personne n'attendait : pendant qu'on rigole sur les zombies, en 2026 on a commencé à tester chez l'humain un virus qui dépose un récepteur dans une zone précise du cerveau, et une pilule qui l'active. Pour soigner des épilepsies, rien à voir avec un zombie. Mais le principe est exactement celui-là. On y revient plus bas.
 
 ## Le cahier des charges
 
@@ -39,7 +39,7 @@ Le plus proche du zombie dans la vraie vie, c'est la rage. Le virus fait exactem
 
 À ce stade, une partie des animaux et des humains passe en forme « furieuse » : agitation, agressivité, perte de la peur, morsures non provoquées, spasmes, bave. Les carnivores concernés attaquent tout ce qui bouge. L'incubation va de quelques semaines à plusieurs mois. Et une fois les symptômes déclarés, c'est presque toujours fatal ([OMS](https://www.who.int/news-room/fact-sheets/detail/rabies), [Nature Reviews Disease Primers](https://www.nature.com/articles/nrdp201791)).
 
-Donc oui : morsure, salive, cerveau, agressivité, transmission. La rage coche presque tout. Pourquoi elle ne fait pas de horde ? Parce qu'elle tue, en quelques jours. Et parce qu'elle est mal fichue pour faire des pandémies : transmission par salive et morsure uniquement, incubation longue, et aucune transmission humain-humain confirmée à ce jour.
+Donc oui : morsure, salive, cerveau, agressivité, transmission. La rage coche presque tout. Pourquoi elle ne fait pas de horde ? Parce qu'elle tue, en quelques jours. Et parce qu'elle est mal fichue pour faire des pandémies : transmission par salive et morsure uniquement, incubation longue, et aucune transmission humain-humain par morsure ou salive n'a jamais été confirmée. Les seules transmissions interhumaines documentées passent par des greffes d'organes ou de tissus, des cas rarissimes : en décembre 2025, le CDC a décrit le quatrième événement de ce type aux États-Unis depuis 1978, un rein transplanté qui a tué son receveur ([MMWR](https://cdc.gov/mmwr/volumes/74/wr/mm7439a1.htm)).
 
 Le zombie de Walking Dead, ce serait la rage si elle savait se tenir. Ce n'est pas le cas.
 
@@ -59,7 +59,7 @@ Bonus pour la route : la toxoplasmose, un parasite et pas un virus, supprime la 
 
 En 2011, une étude de *Nature* ([Lin & Anderson](https://www.nature.com/articles/nature09736)) a trouvé un noyau cérébral chez la souris mâle : la partie ventro-latérale du noyau ventro-médian de l'hypothalamus, VMHvl pour les intimes. Le protocole : un virus (un AAV) rend les neurones de ce noyau sensibles à la lumière, une petite fibre optique est posée au-dessus. On allume : la souris attaque les autres mâles, les femelles, et même un gant gonflable. On éteint : plus d'agressivité.
 
-Il y a donc bien un bouton. Chez l'humain, c'est plus compliqué, mais ça existe : certaines lésions ou tumeurs de l'hypothalamus (les hamartomes) provoquent des rages incontrôlables ([StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK545233/)), et on sait stimuler l'hypothalamus postéro-médian pour faire *baisser* des agressivités réfractaires chez des patients ([19 cas publiés en 2021](https://academic.oup.com/ijnp/article/24/12/977/6358514), environ 85 % d'amélioration).
+Il y a donc bien un bouton. Chez l'humain, c'est plus compliqué, mais ça existe : certaines lésions ou tumeurs de l'hypothalamus (les hamartomes) provoquent des rages incontrôlables ([StatPearls](https://www.ncbi.nlm.nih.gov/books/NBK545233/)), et on sait stimuler l'hypothalamus postéro-médian pour faire *baisser* des agressivités réfractaires chez des patients ([étude de suivi sur 19 patients, 2021](https://academic.oup.com/ijnp/article/24/12/977/6358514) : le score moyen d'agressivité est passé de 17,7 à 5,1 en 18 mois, sans groupe témoin).
 
 Le bouton existe. Mais c'est un gros doigt : ça déclenche une rage affective, désorganisée, qui fait souffrir, pas une chasse au frontalier. Et ça se fait avec un implant dans le cerveau.
 
@@ -67,9 +67,11 @@ Le bouton existe. Mais c'est un gros doigt : ça déclenche une rage affective, 
 
 C'est le passage qui m'a le plus scié. En deux ans, l'IA a fait passer le génie génétique d'un artisanat à une chaîne de montage.
 
-- **Lire et écrire le génome.** [Evo 2](https://www.nature.com/articles/s41586-026-10176-5) (Arc Institute + NVIDIA, *Nature*, 2026) est un modèle entraîné sur environ 9 000 milliards de lettres d'ADN. Il sait prédire l'effet d'une mutation et générer des génomes. Septembre 2025 : des chercheurs lui ont fait concevoir des phages (des virus qui infectent les bactéries), sur 285 candidats, [16 sont devenus viables](https://arcinstitute.org/news/hie-king-first-synthetic-phage). Des génomes vivants dessinés par IA. Onze gènes seulement, mais c'est un début.
-- **Un éditeur génétique sorti de l'IA.** [OpenCRISPR-1](https://www.nature.com/articles/s41586-025-09298-z) (*Nature*, 2025) : un outil CRISPR conçu par modèle de langage, à 400 mutations des versions naturelles, qui coupe l'ADN humain aussi bien que les éditeurs classiques.
-- **Des capsides qui visent le cerveau.** L'AAV, c'est le colis : un petit virus inoffensif qu'on utilise pour livrer un gène. Des capsides (l'enveloppe du colis) optimisées par IA et évolution dirigée traversent mieux la barrière du cerveau : jusqu'à [100 fois plus que l'AAV9 de référence](https://www.cell.com/cell-reports/fulltext/S2211-1247(25)01190-8) dans un modèle humanisé (*Cell Reports*, 2025).
+- **Lire et écrire le génome.** [Evo 2](https://www.nature.com/articles/s41586-026-10176-5) (Arc Institute + NVIDIA, *Nature*, 2026) est un modèle entraîné sur environ 9 000 milliards de lettres d'ADN. Il sait prédire l'effet d'une mutation et générer des génomes. Septembre 2025 : des chercheurs lui ont fait concevoir des phages (des virus qui infectent les bactéries), sur 285 candidats, [16 sont devenus viables](https://arcinstitute.org/news/hie-king-first-synthetic-phage). Des génomes vivants dessinés par IA. Onze gènes seulement : c'est fascinant, et ça situe le niveau.
+- **Un éditeur génétique sorti de l'IA.** [OpenCRISPR-1](https://www.nature.com/articles/s41586-025-09298-z) (*Nature*, 2025) : un outil CRISPR conçu par modèle de langage, à 400 mutations des versions naturelles, dont l'activité et la spécificité sont comparables voire supérieures aux éditeurs classiques.
+- **Des capsides qui visent le cerveau.** L'AAV, c'est le colis : un petit virus non pathogène qu'on utilise pour livrer un gène. Des capsides (l'enveloppe du colis) optimisées par IA et évolution dirigée traversent mieux la barrière du cerveau : jusqu'à [100 fois plus que l'AAV9 de référence](https://www.cell.com/cell-reports/fulltext/S2211-1247(25)01190-8) dans un modèle humanisé (*Cell Reports*, 2025).
+
+Et tout de suite le garde-fou, parce que le raccourci est tentant : savoir concevoir le génome d'un phage de onze gènes ne veut pas dire savoir concevoir un virus qui modifie un comportement humain. Ce ne sont pas les mêmes objets, ni les mêmes ordres de grandeur. On apprend à assembler des briques ; on ne sait pas encore ce que produirait l'assemblage.
 
 Sauf que l'IA ne sait pas faire du comportement. Pourquoi ? Parce qu'en maths ou pour plier une protéine, il y a une réponse vérifiable en secondes : une preuve se vérifie, une structure se compare. Pour le comportement, pas d'oracle. Pour savoir si un virus rend agressif, il faut tester sur des souris (et leur circuit n'est pas le nôtre), sur des primates (coûteux, rares), ou sur des humains (éthiquement impossible). Chaque essai coûte des mois.
 
@@ -79,19 +81,19 @@ Et même la carte complète d'un cerveau ne donne pas le comportement : en 2024,
 
 ## La brique qui a bougé en 2026
 
-En novembre 2026, le *New England Journal of Medicine* a publié une première : trois patients épileptiques ont reçu un virus AAV qui dépose un récepteur artificiel (un DREADD) dans la zone de leur cerveau qui déclenche les crises. Ensuite, on leur donne une dose très basse de clozapine, un médicament qui n'agit que sur ce récepteur : ça calme les neurones. Résultat préliminaire : moins de crises ([C&EN](https://cen.acs.org/pharmaceuticals/drug-development/designer-gene-therapy-chemogenetics-dreadd-epilepsy-clinical-trial/104/web/2026/11), [NEJM](https://doi.org/10.1056/NEJMc2606815)). Et sept essais de ce genre sont enregistrés en Chine (épilepsie, Parkinson, douleur).
+En novembre 2026, le *New England Journal of Medicine* a publié une première : trois patients épileptiques ont reçu un virus AAV qui dépose un récepteur artificiel inhibiteur (un DREADD) dans la zone de leur cerveau qui déclenche les crises. Ensuite, on leur donne une dose très basse de clozapine, un médicament qui n'agit que sur ce récepteur : ça calme les neurones visés. Ce que rapportent les trois patients : moins de crises ([C&EN](https://cen.acs.org/pharmaceuticals/drug-development/designer-gene-therapy-chemogenetics-dreadd-epilepsy-clinical-trial/104/web/2026/11), [NEJM](https://doi.org/10.1056/NEJMc2606815)). À lire avec les pincettes qui s'imposent : c'est une étude pilote sur trois personnes, sans groupe témoin, pas conçue pour démontrer une efficacité. Un signal, pas une preuve. Et sept essais de ce genre sont enregistrés en Chine (épilepsie, Parkinson, douleur).
 
-Un virus qui livre un interrupteur dans un cerveau humain, et une pilule qui bascule l'interrupteur. Ce n'est plus de la SF. C'est à l'hôpital, pour soigner. Mais la brique existe.
+Un virus qui installe un interrupteur dans une zone précise d'un cerveau humain, et une pilule qui l'actionne. Ce n'est plus de la SF. C'est à l'hôpital, dans un cadre thérapeutique. Et attention au mot « interrupteur » : ici, il éteint quelques neurones pour calmer des crises, il ne commande pas une personne. Mais la brique existe.
 
 ## Verdict
 
 - **Le mort-vivant : non.** Un cadavre n'a plus d'ATP, plus de circulation, plus de muscle, et la rigidité cadavérique arrive en quelques heures. C'est de la physique, pas de la biologie.
 - **La pandémie zombie : non, pas par un chemin qu'on sait tracer.** Il faudrait que le même virus coche tout : entrer par la salive, rester des mois, rendre agressif, se transmettre, sans tuer trop vite. La nature a les briques, éparpillées dans des espèces différentes, jamais ensemble. Et un ingénieur rationnel ne voudrait pas de ce virus : trop visible, trop auto-destructeur, repéré en quelques jours.
-- **Le pantin sur ordonnance : ça avance.** Pas contagieux, pas une horde, mais un vecteur qui livre un interrupteur dans un cerveau et une pilule qui appuie. C'est la version « un peu différent » qu'il faut regarder, et elle est déjà en essai clinique.
+- **Le contrôle ciblé par virus + pilule : ça existe, et c'est encadré.** Pas contagieux, pas une horde, pas une télécommande : un vecteur qui dépose un interrupteur dans une zone précise du cerveau et un médicament qui l'actionne. Pour l'instant, ça soigne des crises, dans une étude pilote. La même boîte à outils pourrait en théorie faire l'inverse (activer au lieu d'éteindre), mais personne ne l'a fait chez l'humain, et ce n'est pas un bouton « faire obéir » : c'est local, et c'est réglé par un médecin.
 
 ![2011 → 2026 : ce qui a bougé]({{ '/assets/img/zombie-timeline.png' | relative_url }})
 
-Le vrai nom du zombie, aujourd'hui, c'est peut-être pas un virus. C'est un bouton qu'on peut poser dans un cerveau et presser à distance. C'est moins fun pour un film, mais c'est plus honnête.
+Le vrai nom du monstre, aujourd'hui, c'est peut-être pas un virus. C'est un interrupteur qu'on peut poser dans une zone précise d'un cerveau et actionner avec un médicament. Pas pour transformer quelqu'un en zombie : pour calmer des crises. La nuance est énorme, et c'est elle qui sépare l'hôpital de la science-fiction. Mais l'outil existe, et c'est plus troublant qu'un mort-vivant.
 
 ## Et pourquoi ça nous fait peur
 
@@ -99,15 +101,16 @@ Les zombies sont le seul monstre qui nous ressemble et qui ne nous reconnaît pa
 
 ## En résumé
 
-Le zombie de Walking Dead n'existe pas et n'existera probablement jamais. La rage existe, fait presque le même boulot, et heureusement elle est trop mortelle pour faire une horde. Les champignons font des merveilles sur les fourmis, avec un câblage spécifique à une espèce qui a pris des millions d'années. L'IA apprend à écrire du génome et à le livrer au bon endroit, mais elle ne sait pas encore ce qui produit un comportement. Et pendant qu'on se moque des zombies, un essai clinique de 2026 vient de tester un virus qui installe un interrupteur dans le cerveau humain, et une pilule qui appuie dessus.
+Le zombie de Walking Dead n'existe pas et n'existera probablement jamais. La rage existe, fait presque le même boulot, et heureusement elle est trop mortelle pour faire une horde. Les champignons font des merveilles sur les fourmis, avec un câblage spécifique à une espèce qui a pris des millions d'années. L'IA apprend à écrire du génome et à le livrer au bon endroit, mais elle ne sait pas encore ce qui produit un comportement. Et pendant qu'on se moque des zombies, une étude pilote de 2026 a testé chez trois patients un virus qui installe un interrupteur dans une zone précise du cerveau, et une pilule qui appuie. Pour soigner. Mais l'outil est là.
 
-Si tu dois retenir une seule chose : le monstre n'a pas besoin d'être mort. Il a juste besoin d'être à portée d'une seringue et d'une ordonnance.
+Si tu dois retenir une seule chose : le monstre n'a pas besoin d'être mort. Il a juste besoin d'être à portée d'une seringue, d'une ordonnance, et pour l'instant d'un bloc opératoire.
 
 **Sources**
 
 - OMS, [Rabies](https://www.who.int/news-room/fact-sheets/detail/rabies)
 - [Rabies](https://www.nature.com/articles/nrdp201791), *Nature Reviews Disease Primers*, 2017
 - [Social effects of rabies infection in male vampire bats](https://pmc.ncbi.nlm.nih.gov/articles/PMC9449815/), *Biology Letters*, 2022
+- Earnest et al., [Human-to-Human Rabies Transmission via Solid Organ Transplantation from a Donor with Undiagnosed Rabies, United States, October 2024-February 2025](https://cdc.gov/mmwr/volumes/74/wr/mm7439a1.htm), *MMWR*, 2025
 - [Three-dimensional visualization and a deep-learning model reveal complex fungal parasite networks in behaviorally manipulated ants](https://www.pnas.org/doi/10.1073/pnas.1711673114), *PNAS*, 2017
 - [Species-specific ant brain manipulation by a specialized fungal parasite](https://link.springer.com/article/10.1186/s12862-014-0166-3), *BMC Evolutionary Biology*, 2014
 - [Behavioral biology of Toxoplasma gondii infection](https://parasitesandvectors.biomedcentral.com/articles/10.1186/s13071-020-04528-x), *Parasites & Vectors*, 2021
