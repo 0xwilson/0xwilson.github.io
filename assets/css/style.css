@@ -1,5 +1,5 @@
 /* ============================================================
-   wilson kraemer — thème maison, esprit PaperMod (Hugo)
+   0xwilson — thème maison, esprit PaperMod (Hugo)
    ============================================================ */
 
 :root {
@@ -108,9 +108,10 @@ a {
 }
 
 .logo {
-  font-size: 22px;
+  font-family: var(--font-mono);
+  font-size: 21px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   color: var(--primary);
   white-space: nowrap;
 }
@@ -225,9 +226,10 @@ html[data-theme="dark"] #theme-toggle .icon-moon {
 
 .home-header h1 {
   margin: 0 0 6px;
+  font-family: var(--font-mono);
   font-size: 28px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   color: var(--primary);
 }
 

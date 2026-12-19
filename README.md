@@ -1,6 +1,6 @@
 # 0xwilson.github.io
 
-Blog perso de Wilson — bilingue FR / EN, thème maison dans le style PaperMod (Hugo), Jekyll natif GitHub Pages (zéro CI).
+Blog perso 0xwilson — bilingue FR / EN, thème maison dans le style PaperMod (Hugo), Jekyll natif GitHub Pages (zéro CI).
 
 > « Cybersécurité, psychologie, finance, IA, et tout ce qui me passe par la tête. »
 
