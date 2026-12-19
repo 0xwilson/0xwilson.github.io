@@ -3,9 +3,10 @@ title: "Everything is an expression: the beauty of JS in XSS"
 description: "Forget DOM, reflected, stored: here we talk payloads. Functions you can call in ten different ways, strings conjured out of nowhere, and a 2021 payload that got the better of a CloudFront WAF."
 lang: en
 ref: xss-exotique
+category: web
 permalink: /en/posts/xss-exotique/
 date: 2026-12-19 22:00:00 +0100
-tags: [xss, js, web, psychology]
+tags: [xss, js, psychology]
 ---
 
 When people talk about JavaScript, they sigh. Weird types, `NaN`, `[object Object]`, triple equals and forgotten semicolons. The favourite language of people who don't like languages.

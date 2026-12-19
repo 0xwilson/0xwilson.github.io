@@ -3,6 +3,7 @@ title: "Walking Dead, what if…? What science really says about a zombie virus"
 description: "A virus that drives you mad, makes you bite, travels through saliva: we asked science whether the Walking Dead scenario holds up. Spoiler: nature already tried, and AI just moved one piece of the puzzle."
 lang: en
 ref: walking-dead-et-si
+category: science
 permalink: /en/posts/walking-dead-et-si/
 date: 2026-12-19 22:00:00 +0100
 tags: [zombie, biology, ai, psychology]

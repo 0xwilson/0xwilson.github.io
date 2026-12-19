@@ -3,8 +3,9 @@ title: "Five Guys, le Pentagone et moi : comment un pseudo de fast-food a fini d
 description: "À 17 ans, j'ai été élu chercheur du mois du Department of Defense sur HackerOne. L'histoire d'un pseudo de hamburger, de beaucoup de tryhard, et d'un tableau de stats qu'il faut savoir lire."
 lang: fr
 ref: fiveguys-pentagone
+category: bug-bounty
 date: 2026-12-19 22:00:00 +0100
-tags: [bug-bounty, hackerone, dod, psychologie]
+tags: [hackerone, dod, psychologie]
 ---
 
 En mai 2021, j'ai 17 ans, je suis au lycée, et je vois passer ce tweet du DC3, le centre de cyberdéfense de l'armée américaine :

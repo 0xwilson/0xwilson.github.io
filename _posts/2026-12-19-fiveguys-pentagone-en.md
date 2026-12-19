@@ -3,9 +3,10 @@ title: "Five Guys, the Pentagon and me: how a fast-food alias ended up in a DC3 
 description: "At 17, I was picked as the U.S. Department of Defense's researcher of the month on HackerOne. The story of a burger alias, a lot of tryhard, and a scoreboard you have to read properly."
 lang: en
 ref: fiveguys-pentagone
+category: bug-bounty
 permalink: /en/posts/fiveguys-pentagone/
 date: 2026-12-19 22:00:00 +0100
-tags: [bug-bounty, hackerone, dod, psychology]
+tags: [hackerone, dod, psychology]
 ---
 
 In May 2021, I'm 17, still in high school, and I see this tweet from DC3, the U.S. Army's cyber defence centre:

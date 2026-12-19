@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{%- assign lang = page.lang | default: 'fr' -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign posts = site.posts | where: "lang", lang -%}
+{%- assign cats = site.data.categories -%}
+<section class="themes-page categories-page">
+  <header class="post-header">
+    <h1>{{ page.title }}</h1>
+    <p class="themes-intro">{{ t.categories_intro }}</p>
+  </header>
+  {%- if posts.size == 0 -%}
+  <div class="empty">
+    <p class="empty-title">{{ t.categories_empty }}</p>
+  </div>
+  {%- else -%}
+  {%- for c in cats -%}
+  {%- assign cnt = 0 -%}
+  {%- for p in posts -%}{%- if p.categories contains c.id -%}{%- assign cnt = cnt | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- if cnt > 0 %}
+  <section class="theme-block" id="{{ c.id }}">
+    <h2 class="theme-name">{{ c[lang] }}<span class="theme-count">{{ cnt }} {% if cnt == 1 %}{{ t.article_one }}{% else %}{{ t.article_many }}{% endif %}</span></h2>
+    <ul class="theme-posts">
+      {%- for post in posts -%}
+      {%- assign pcat = post.categories | first -%}
+      {%- if pcat == c.id %}
+      <li>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        <span class="theme-date">{% include date.html date=post.date lang=lang %}</span>
+      </li>
+      {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </section>
+  {%- endif -%}
+  {%- endfor -%}
+  {%- endif -%}
+</section>

@@ -4,6 +4,7 @@ layout: default
 {%- assign lang = page.lang | default: 'fr' -%}
 {%- assign t = site.data.i18n[lang] -%}
 {%- assign posts = site.posts | where: "lang", lang -%}
+{%- assign cats = site.data.categories -%}
 <section class="home">
   <header class="home-header">
     <h1>{{ site.title }}</h1>
@@ -11,26 +12,28 @@ layout: default
   </header>
 
   {%- if posts.size > 0 %}
-  {%- assign tags_str = "" -%}
-  {%- for post in posts -%}
-    {%- for tag in post.tags -%}{%- assign tags_str = tags_str | append: tag | append: "," -%}{%- endfor -%}
-  {%- endfor -%}
-  {%- assign tags = tags_str | split: "," | uniq | sort -%}
-  {%- if tags.size > 0 %}
-  <nav class="tag-filter" id="tag-filter" aria-label="{{ t.nav_themes }}">
-    <a class="chip is-active" href="{{ page.url | relative_url }}" data-tag="" aria-current="true">{{ t.filter_all }} <span class="chip-count">{{ posts.size }}</span></a>
-    {%- for tag in tags %}
+  <nav class="tag-filter" id="cat-filter" aria-label="{{ t.nav_categories }}">
+    <a class="chip is-active" href="{{ page.url | relative_url }}" data-cat="" aria-current="true">{{ t.filter_all }} <span class="chip-count">{{ posts.size }}</span></a>
+    {%- for c in cats -%}
     {%- assign cnt = 0 -%}
-    {%- for p in posts -%}{%- if p.tags contains tag -%}{%- assign cnt = cnt | plus: 1 -%}{%- endif -%}{%- endfor -%}
-    <a class="chip" href="?tag={{ tag | uri_escape }}" data-tag="{{ tag | escape }}">{{ tag }} <span class="chip-count">{{ cnt }}</span></a>
+    {%- for p in posts -%}{%- if p.categories contains c.id -%}{%- assign cnt = cnt | plus: 1 -%}{%- endif -%}{%- endfor -%}
+    {%- if cnt > 0 %}
+    <a class="chip" href="?cat={{ c.id | uri_escape }}" data-cat="{{ c.id | escape }}">{{ c[lang] }} <span class="chip-count">{{ cnt }}</span></a>
+    {%- endif -%}
     {%- endfor %}
   </nav>
-  {%- endif %}
   <div class="posts">
     {%- for post in posts %}
-    <article class="post-entry" data-tags="{{ post.tags | join: ' ' | escape }}">
+    {%- assign cat = post.categories | first -%}
+    {%- assign cat_label = cat -%}
+    {%- for c in cats -%}{%- if c.id == cat -%}{%- assign cat_label = c[lang] -%}{%- endif -%}{%- endfor -%}
+    <article class="post-entry" data-cat="{{ cat | escape }}">
       <h2 class="entry-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
       <div class="post-meta">
+        {%- if cat %}
+        <a class="tag tag-cat" href="?cat={{ cat | uri_escape }}">{{ cat_label }}</a>
+        <span class="sep">·</span>
+        {%- endif %}
         <time datetime="{{ post.date | date_to_xmlschema }}">{% include date.html date=post.date lang=lang %}</time>
         <span class="sep">·</span>
         <span>{% include readingtime.html content=post.content %} {{ t.min_read }}</span>

@@ -1,0 +1,15 @@
+# Catégories principales du blog (une seule par article, champ `category:` dans le front matter).
+# L'ordre de cette liste est celui des filtres sur l'accueil et de la page Catégories.
+# Pour ajouter une catégorie : une entrée ici, puis `category: <id>` dans l'article.
+
+- id: web
+  fr: "Web"
+  en: "Web"
+
+- id: bug-bounty
+  fr: "Bug bounty"
+  en: "Bug bounty"
+
+- id: science
+  fr: "Sciences"
+  en: "Science"

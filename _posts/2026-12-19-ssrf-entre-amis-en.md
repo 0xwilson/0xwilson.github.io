@@ -3,9 +3,10 @@ title: "An SSRF between friends, or the psychology of an overly trusting server"
 description: "How a slightly twisted URL turned my friend's server into a travel agent, and what human psychology has to do with it."
 lang: en
 ref: ssrf-entre-amis
+category: web
 permalink: /en/posts/ssrf-entre-amis/
 date: 2026-12-19 20:00:00 +0100
-tags: [ssrf, web, psychology]
+tags: [ssrf, psychology]
 ---
 
 On the evening of November 30, I was listening to music. Or trying to. My YouTube to mp3 site was not answering the way it usually did. A little service run by a friend. The kind of thing you use without thinking: it spits out a file, you close the tab.

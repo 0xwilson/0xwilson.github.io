@@ -3,8 +3,9 @@ title: "GBK et autres malentendus : l'exotisme d'une SQLi"
 description: "Quand une base entend autre chose que ce que tu as écrit : un quote qui devient un caractère chinois, une injection qui dort, et quatre façons de finir sur la machine."
 lang: fr
 ref: sqli-exotique
+category: web
 date: 2026-12-19 22:00:00 +0100
-tags: [sqli, web, psychologie]
+tags: [sqli, psychologie]
 ---
 
 Quand on m'a proposé d'écrire sur les SQLi, j'ai failli dire non. Le grand classique : une quote, un `OR 1=1`, sqlmap qui ronronne, un dump de base. Tout le monde connaît la chanson.

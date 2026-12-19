@@ -3,9 +3,10 @@ title: "GBK and other misunderstandings: the exotic side of SQLi"
 description: "When a database hears something other than what you wrote: a quote that turns into a Chinese character, an injection that sleeps, and four ways to end up on the machine."
 lang: en
 ref: sqli-exotique
+category: web
 permalink: /en/posts/sqli-exotique/
 date: 2026-12-19 22:00:00 +0100
-tags: [sqli, web, psychology]
+tags: [sqli, psychology]
 ---
 
 When someone suggested I write about SQLi, I almost said no. The classic: a quote, an `OR 1=1`, sqlmap purring, a database dump. Everyone knows the tune.

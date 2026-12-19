@@ -34,24 +34,23 @@
     });
   }
 
-  // Home tag filter
-  var filter = document.getElementById('tag-filter');
+  // Home category filter
+  var filter = document.getElementById('cat-filter');
   if (filter) {
     var chips = Array.prototype.slice.call(filter.querySelectorAll('.chip'));
     var entries = Array.prototype.slice.call(document.querySelectorAll('.posts .post-entry'));
     var emptyMsg = document.querySelector('.filter-empty');
 
-    var apply = function (tag, updateUrl) {
-      tag = (tag || '').toLowerCase();
+    var apply = function (cat, updateUrl) {
+      cat = (cat || '').toLowerCase();
       var visible = 0;
       entries.forEach(function (el) {
-        var tags = (el.getAttribute('data-tags') || '').toLowerCase().split(/\s+/);
-        var show = !tag || tags.indexOf(tag) !== -1;
+        var show = !cat || (el.getAttribute('data-cat') || '').toLowerCase() === cat;
         el.hidden = !show;
         if (show) visible++;
       });
       chips.forEach(function (c) {
-        var active = (c.getAttribute('data-tag') || '').toLowerCase() === tag;
+        var active = (c.getAttribute('data-cat') || '').toLowerCase() === cat;
         c.classList.toggle('is-active', active);
         if (active) c.setAttribute('aria-current', 'true');
         else c.removeAttribute('aria-current');
@@ -59,8 +58,8 @@
       if (emptyMsg) emptyMsg.hidden = visible !== 0;
       if (updateUrl && window.history && history.replaceState) {
         var url = new URL(window.location.href);
-        if (tag) url.searchParams.set('tag', tag);
-        else url.searchParams.delete('tag');
+        if (cat) url.searchParams.set('cat', cat);
+        else url.searchParams.delete('cat');
         history.replaceState(null, '', url.toString());
       }
     };
@@ -69,11 +68,11 @@
       c.addEventListener('click', function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
-        apply(c.getAttribute('data-tag'), true);
+        apply(c.getAttribute('data-cat'), true);
       });
     });
 
-    var initial = new URLSearchParams(window.location.search).get('tag');
+    var initial = new URLSearchParams(window.location.search).get('cat');
     if (initial) apply(initial, false);
   }
 

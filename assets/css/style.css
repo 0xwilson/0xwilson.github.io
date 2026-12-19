@@ -355,6 +355,11 @@ a.tag:hover {
   border-color: var(--secondary);
 }
 
+.tag-cat {
+  color: var(--primary);
+  font-weight: 600;
+}
+
 .entry-summary {
   margin: 12px 0 0;
   font-size: 15px;
