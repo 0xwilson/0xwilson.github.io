@@ -123,46 +123,6 @@ My friend said he'd reinforce it when he gets a moment. Here's what I suggested 
 6. **Filter the egress.** The downloader has no reason to reach the internal network or `169.254.169.254`. An egress proxy with an allowlist, plus IMDSv2 on the cloud side.
 7. **Don't send raw responses back to the client.** The less you leak, the less a blind SSRF can turn into an SSRF that reads everything for you.
 
-In PHP, the "what I wish I'd seen in the patch" version looks like this:
-
-```php
-<?php
-// The host must be in a strict allowlist, nothing else gets through.
-$allowed = ['www.youtube.com', 'youtu.be', 'm.youtube.com'];
-
-function assert_safe_url(string $url): array {
-    global $allowed;
-    $p = parse_url($url);
-    $host = strtolower($p['host'] ?? '');
-
-    if (($p['scheme'] ?? '') !== 'https') throw new RuntimeException('scheme refused');
-    if (isset($p['user']) || isset($p['pass'])) throw new RuntimeException('userinfo refused');
-    if (!in_array($host, $allowed, true)) throw new RuntimeException('host refused');
-
-    $ips = gethostbynamel($host);  // + AAAA via dns_get_record in real life
-    if (!$ips) throw new RuntimeException('silent DNS');
-    foreach ($ips as $ip) {
-        if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
-            throw new RuntimeException('non-public IP refused');
-        }
-    }
-    return [$host, $ips[0]];
-}
-
-[$host, $ip] = assert_safe_url($_POST['url']);
-
-$ch = curl_init($_POST['url']);
-curl_setopt_array($ch, [
-    CURLOPT_RESOLVE       => ["$host:443:$ip"],  // pin the validated IP (SNI + Host stay correct)
-    CURLOPT_FOLLOWLOCATION => false,             // no sneaky redirects
-    CURLOPT_PROTOCOLS      => CURLPROTO_HTTPS,   // https only
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_TIMEOUT        => 10,
-]);
-```
-
-And if you really need to follow redirects, you don't let cURL do it: you read the `Location` header, call `assert_safe_url` on it, and start over, three times max.
-
 ## What's left
 
 My friend didn't take it badly. He checked, he fixed, he restarted the conversation with a "you good?". We didn't talk about the bug after that, we talked about everything and nothing. It was the best possible reaction, and I thank him if he ever reads these lines.

@@ -122,46 +122,6 @@ Mon pote a dit qu'il renforcerait quand il aurait un moment. Voilà ce que je lu
 6. **Filtrer la sortie.** Le service qui télécharge n'a pas besoin d'atteindre le réseau interne ni `169.254.169.254`. Un proxy sortant avec allowlist, et IMDSv2 côté cloud.
 7. **Ne rien renvoyer de brut au client.** Moins tu rends de détails, moins une SSRF aveugle peut devenir une SSRF qui lit tout à ta place.
 
-En PHP, la version « ce que j'aurais aimé voir dans le patch » ressemble à ça :
-
-```php
-<?php
-// Le host est dans une allowlist stricte, et rien d'autre ne passe.
-$allowed = ['www.youtube.com', 'youtu.be', 'm.youtube.com'];
-
-function assert_safe_url(string $url): array {
-    global $allowed;
-    $p = parse_url($url);
-    $host = strtolower($p['host'] ?? '');
-
-    if (($p['scheme'] ?? '') !== 'https') throw new RuntimeException('schéma refusé');
-    if (isset($p['user']) || isset($p['pass'])) throw new RuntimeException('userinfo refusé');
-    if (!in_array($host, $allowed, true)) throw new RuntimeException('hôte refusé');
-
-    $ips = gethostbynamel($host);  // + AAAA avec dns_get_record en vrai
-    if (!$ips) throw new RuntimeException('DNS muet');
-    foreach ($ips as $ip) {
-        if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
-            throw new RuntimeException('IP non publique refusée');
-        }
-    }
-    return [$host, $ips[0]];
-}
-
-[$host, $ip] = assert_safe_url($_POST['url']);
-
-$ch = curl_init($_POST['url']);
-curl_setopt_array($ch, [
-    CURLOPT_RESOLVE       => ["$host:443:$ip"],  // épingle l'IP validée (SNI + Host corrects)
-    CURLOPT_FOLLOWLOCATION => false,             // pas de redirection en douce
-    CURLOPT_PROTOCOLS      => CURLPROTO_HTTPS,   // https uniquement
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_TIMEOUT        => 10,
-]);
-```
-
-Et si tu as vraiment besoin de suivre les redirections, tu ne laisses pas cURL le faire : tu lis l'en-tête `Location`, tu rappelles `assert_safe_url` dessus, et tu recommences, trois fois maximum.
-
 ## Ce qui reste
 
 Mon pote n'a pas mal réagi. Il a vérifié, il a corrigé, il a relancé la conversation par un « ça va toi ? ». On n'a pas reparlé du bug après ça, on a parlé de tout et de rien. C'était la meilleure réaction possible, et je le remercie si jamais il lit ces lignes.
