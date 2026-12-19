@@ -117,7 +117,7 @@ If you take one thing away: the monster doesn't need to be dead. It just needs t
 - [Aggression in Hypothalamic Hamartoma](https://www.ncbi.nlm.nih.gov/books/NBK545233/), StatPearls, 2022
 - [Genome modelling and design across all domains of life with Evo 2](https://www.nature.com/articles/s41586-026-10176-5), *Nature*, 2026
 - Arc Institute, [How we built the first AI-generated genomes](https://arcinstitute.org/news/hie-king-first-synthetic-phage), 2025
-- [Design of highly functional genome editors by modelling CRISPR–Cas sequences](https://www.nature.com/articles/s41586-025-09298-z), *Nature*, 2025
+- [Design of highly functional genome editors by modelling CRISPR-Cas sequences](https://www.nature.com/articles/s41586-025-09298-z), *Nature*, 2025
 - [AAVs targeting human carbonic anhydrase IV enhance gene delivery to the brain](https://www.cell.com/cell-reports/fulltext/S2211-1247(25)01190-8), *Cell Reports*, 2025
 - [Neuronal wiring diagram of an adult brain](https://www.nature.com/articles/s41586-024-07558-y), *Nature*, 2024
 - Oldach, [Designer receptor therapy long used in the lab crosses over into humans](https://cen.acs.org/pharmaceuticals/drug-development/designer-gene-therapy-chemogenetics-dreadd-epilepsy-clinical-trial/104/web/2026/11), *C&EN*, 2026
