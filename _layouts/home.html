@@ -11,9 +11,24 @@ layout: default
   </header>
 
   {%- if posts.size > 0 %}
+  {%- assign tags_str = "" -%}
+  {%- for post in posts -%}
+    {%- for tag in post.tags -%}{%- assign tags_str = tags_str | append: tag | append: "," -%}{%- endfor -%}
+  {%- endfor -%}
+  {%- assign tags = tags_str | split: "," | uniq | sort -%}
+  {%- if tags.size > 0 %}
+  <nav class="tag-filter" id="tag-filter" aria-label="{{ t.nav_themes }}">
+    <a class="chip is-active" href="{{ page.url | relative_url }}" data-tag="" aria-current="true">{{ t.filter_all }} <span class="chip-count">{{ posts.size }}</span></a>
+    {%- for tag in tags %}
+    {%- assign cnt = 0 -%}
+    {%- for p in posts -%}{%- if p.tags contains tag -%}{%- assign cnt = cnt | plus: 1 -%}{%- endif -%}{%- endfor -%}
+    <a class="chip" href="?tag={{ tag | uri_escape }}" data-tag="{{ tag | escape }}">{{ tag }} <span class="chip-count">{{ cnt }}</span></a>
+    {%- endfor %}
+  </nav>
+  {%- endif %}
   <div class="posts">
     {%- for post in posts %}
-    <article class="post-entry">
+    <article class="post-entry" data-tags="{{ post.tags | join: ' ' | escape }}">
       <h2 class="entry-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
       <div class="post-meta">
         <time datetime="{{ post.date | date_to_xmlschema }}">{% include date.html date=post.date lang=lang %}</time>
@@ -30,6 +45,7 @@ layout: default
     </article>
     {%- endfor %}
   </div>
+  <p class="filter-empty" hidden>{{ t.filter_empty }}</p>
   {%- else %}
   <div class="empty">
     <p class="empty-title">{{ t.empty_title }}</p>

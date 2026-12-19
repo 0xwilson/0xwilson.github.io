@@ -5,6 +5,24 @@ layout: default
 {%- assign t = site.data.i18n[lang] -%}
 {%- assign home_page = site.pages | where: "lang", lang | where: "layout", "home" | first -%}
 {%- assign home_url = home_page.url | default: '/' -%}
+
+{%- assign same_lang = site.posts | where: "lang", lang -%}
+{%- assign older = nil -%}
+{%- assign newer = nil -%}
+{%- for p in same_lang -%}
+  {%- if p.url == page.url -%}
+    {%- if forloop.index > 1 -%}
+      {%- assign prev_idx = forloop.index0 | minus: 1 -%}
+      {%- assign newer = same_lang[prev_idx] -%}
+    {%- endif -%}
+    {%- unless forloop.last -%}
+      {%- assign next_idx = forloop.index0 | plus: 1 -%}
+      {%- assign older = same_lang[next_idx] -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <article class="post-single">
   <header class="post-header">
     <h1>{{ page.title }}</h1>
@@ -14,7 +32,7 @@ layout: default
       <span>{% include readingtime.html content=content %} {{ t.min_read }}</span>
       {%- if page.tags.size > 0 %}
       <span class="sep">·</span>
-      <span class="meta-tags">{% for tag in page.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}</span>
+      <span class="meta-tags">{% for tag in page.tags %}<a class="tag" href="{{ home_url | relative_url }}?tag={{ tag | uri_escape }}">#{{ tag }}</a>{% endfor %}</span>
       {%- endif %}
     </div>
   </header>
@@ -22,6 +40,23 @@ layout: default
   <div class="post-content">
     {{ content }}
   </div>
+
+  {%- if older or newer %}
+  <nav class="post-nav" aria-label="{{ t.post_nav_label }}">
+    {%- if older %}
+    <a class="post-nav-link post-nav-prev" href="{{ older.url | relative_url }}">
+      <span class="post-nav-label">← {{ t.prev_post }}</span>
+      <span class="post-nav-title">{{ older.title }}</span>
+    </a>
+    {%- endif %}
+    {%- if newer %}
+    <a class="post-nav-link post-nav-next" href="{{ newer.url | relative_url }}">
+      <span class="post-nav-label">{{ t.next_post }} →</span>
+      <span class="post-nav-title">{{ newer.title }}</span>
+    </a>
+    {%- endif %}
+  </nav>
+  {%- endif %}
 
   <footer class="post-footer">
     <a class="back-link" href="{{ home_url | relative_url }}">{{ t.back_home }}</a>

@@ -1,3 +1,12 @@
+{%- assign cur_lang = page.lang | default: 'fr' -%}
+{%- assign t = site.data.i18n[cur_lang] -%}
 <footer class="footer">
+  <nav class="footer-links" aria-label="Liens">
+    <a href="https://github.com/0xwilson" rel="me">GitHub</a>
+    <span class="footer-sep">·</span>
+    <a href="https://hackerone.com/fiveguyslover?type=user" rel="me">HackerOne</a>
+    <span class="footer-sep">·</span>
+    <a href="{{ '/feed.xml' | relative_url }}">{{ t.nav_rss }}</a>
+  </nav>
   <span>&copy; {{ site.time | date: '%Y' }} {{ site.author }}</span>
 </footer>
