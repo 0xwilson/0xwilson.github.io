@@ -1,0 +1,29 @@
+---
+layout: default
+---
+{%- assign lang = page.lang | default: 'fr' -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign home_page = site.pages | where: "lang", lang | where: "layout", "home" | first -%}
+{%- assign home_url = home_page.url | default: '/' -%}
+<article class="post-single">
+  <header class="post-header">
+    <h1>{{ page.title }}</h1>
+    <div class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{% include date.html date=page.date lang=lang %}</time>
+      <span class="sep">·</span>
+      <span>{% include readingtime.html content=content %} {{ t.min_read }}</span>
+      {%- if page.tags.size > 0 %}
+      <span class="sep">·</span>
+      <span class="meta-tags">{% for tag in page.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}</span>
+      {%- endif %}
+    </div>
+  </header>
+
+  <div class="post-content">
+    {{ content }}
+  </div>
+
+  <footer class="post-footer">
+    <a class="back-link" href="{{ home_url | relative_url }}">{{ t.back_home }}</a>
+  </footer>
+</article>

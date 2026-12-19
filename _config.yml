@@ -1,28 +1,24 @@
-title: r0st0v4
-author: Wil
-url: https://r0st0v4.github.io
+title: "wilson kraemer"
+author: "Wilson Kraemer"
+url: "https://r0st0v4.github.io"
 baseurl: ""
-description: >
-  Notes de terrain sur la cybersécurité — web, réseau, crypto. Ce que j'apprends, ce que je casse, ce qui tient.
+description: "Notes de terrain sur la cybersécurité."
+lang: fr
+timezone: Europe/Paris
 
-permalink: /:slug.html
-
-remote_theme: riggraz/no-style-please
-
-theme_config:
-  appearance: "auto" # light, dark ou auto
-  back_home_text: "cd .."
-  date_format: "%d.%m.%Y"
-  show_description: true
-  lowercase_titles: false
-
-sass:
-  style: compressed
+# FR au root, EN sous /en/. Chaque article EN porte son propre permalink.
+permalink: /posts/:title/
 
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
-  - jekyll-remote-theme
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
 
 exclude:
   - README.md

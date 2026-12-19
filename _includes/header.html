@@ -1,0 +1,45 @@
+{%- assign cur_lang = page.lang | default: 'fr' -%}
+{%- assign other_lang = 'en' -%}
+{%- if cur_lang == 'en' -%}{%- assign other_lang = 'fr' -%}{%- endif -%}
+{%- assign t = site.data.i18n[cur_lang] -%}
+
+{%- assign home_page = site.pages | where: "lang", cur_lang | where: "layout", "home" | first -%}
+{%- assign home_url = home_page.url | default: '/' -%}
+{%- assign other_home_page = site.pages | where: "lang", other_lang | where: "layout", "home" | first -%}
+{%- assign other_home_url = other_home_page.url | default: '/en/' -%}
+
+{%- assign about_page = site.pages | where: "lang", cur_lang | where: "ref", "about" | first -%}
+{%- assign about_url = about_page.url | default: home_url -%}
+
+{%- comment -%} Cible du switch de langue : la traduction si elle existe, sinon l'accueil de l'autre langue {%- endcomment -%}
+{%- assign alt = nil -%}
+{%- if page.ref -%}
+  {%- if page.collection == 'posts' -%}
+    {%- assign alt = site.posts | where: "ref", page.ref | where: "lang", other_lang | first -%}
+  {%- else -%}
+    {%- assign alt = site.pages | where: "ref", page.ref | where: "lang", other_lang | first -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if alt -%}
+  {%- assign alt_url = alt.url -%}
+{%- else -%}
+  {%- assign alt_url = other_home_url -%}
+{%- endif -%}
+
+<header class="header">
+  <nav class="header-nav">
+    <a class="logo" href="{{ home_url | relative_url }}">{{ site.title }}</a>
+    <ul class="menu">
+      <li><a href="{{ home_url | relative_url }}">{{ t.nav_posts }}</a></li>
+      <li><a href="{{ about_url | relative_url }}">{{ t.nav_about }}</a></li>
+      <li class="menu-rss"><a href="{{ '/feed.xml' | relative_url }}">{{ t.nav_rss }}</a></li>
+      <li>
+        <button id="theme-toggle" type="button" aria-label="{{ t.theme_toggle }}" title="{{ t.theme_toggle }}">
+          <svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </li>
+      <li><a class="lang" href="{{ alt_url | relative_url }}" title="{{ t.lang_switch_title }}" hreflang="{{ other_lang }}">{{ t.lang_switch }}</a></li>
+    </ul>
+  </nav>
+</header>

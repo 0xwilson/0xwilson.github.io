@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{%- assign lang = page.lang | default: 'fr' -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign posts = site.posts | where: "lang", lang -%}
+<section class="home">
+  <header class="home-header">
+    <h1>{{ site.title }}</h1>
+    <p>{{ t.tagline }}</p>
+  </header>
+
+  {%- if posts.size > 0 %}
+  <div class="posts">
+    {%- for post in posts %}
+    <article class="post-entry">
+      <h2 class="entry-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      <div class="post-meta">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{% include date.html date=post.date lang=lang %}</time>
+        <span class="sep">·</span>
+        <span>{% include readingtime.html content=post.content %} {{ t.min_read }}</span>
+        {%- if post.tags.size > 0 %}
+        <span class="sep">·</span>
+        <span class="meta-tags">{% for tag in post.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}</span>
+        {%- endif %}
+      </div>
+      {%- if post.description %}
+      <p class="entry-summary">{{ post.description }}</p>
+      {%- endif %}
+    </article>
+    {%- endfor %}
+  </div>
+  {%- else %}
+  <div class="empty">
+    <p class="empty-title">{{ t.empty_title }}</p>
+    <p class="empty-hint">{{ t.empty_hint }}</p>
+  </div>
+  {%- endif %}
+</section>

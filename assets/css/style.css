@@ -1,0 +1,511 @@
+/* ============================================================
+   wilson kraemer — thème maison, esprit PaperMod (Hugo)
+   ============================================================ */
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
+
+  --main-width: 760px;
+  --gap: 24px;
+  --radius: 8px;
+  --tr: 0.2s ease;
+
+  /* light */
+  --theme: #ffffff;
+  --entry: #f6f6f6;
+  --primary: #212121;
+  --secondary: #6c6c6c;
+  --content: #1f1f1f;
+  --border: #e8e8e8;
+  --code-bg: #f0f0f0;
+  --code-block-bg: #282c34;
+  --code-block-fg: #e6e6e6;
+  --selection: #ffd7a8;
+}
+
+html[data-theme="dark"] {
+  --theme: #1d1e20;
+  --entry: #2e2e33;
+  --primary: #dadbdd;
+  --secondary: #9b9c9d;
+  --content: #c4c4c5;
+  --border: #333333;
+  --code-bg: #37383e;
+  --code-block-bg: #282c34;
+  --code-block-fg: #e6e6e6;
+  --selection: #4a3b22;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--content);
+  background: var(--theme);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background var(--tr), color var(--tr);
+}
+
+::selection {
+  background: var(--selection);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  max-width: calc(var(--main-width) + var(--gap) * 2);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 var(--gap);
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  padding-bottom: 56px;
+}
+
+/* ---------- header ---------- */
+
+.header {
+  padding: 28px 0;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a,
+.menu button {
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--primary);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity var(--tr);
+}
+
+.menu a:hover,
+.menu button:hover {
+  opacity: 0.65;
+}
+
+.menu .lang {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+#theme-toggle .icon {
+  display: block;
+}
+
+html[data-theme="light"] #theme-toggle .icon-sun,
+html[data-theme="dark"] #theme-toggle .icon-moon {
+  display: none;
+}
+
+/* ---------- home ---------- */
+
+.home-header {
+  padding: 6px 0 30px;
+}
+
+.home-header h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
+
+.home-header p {
+  margin: 0;
+  font-size: 17px;
+  color: var(--secondary);
+}
+
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.post-entry {
+  background: var(--entry);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  transition: border-color var(--tr), transform var(--tr);
+}
+
+.post-entry:hover {
+  border-color: var(--border);
+  transform: translateY(-1px);
+}
+
+.entry-title {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--primary);
+}
+
+.entry-title a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 13.5px;
+  color: var(--secondary);
+}
+
+.post-meta .sep {
+  opacity: 0.6;
+}
+
+.meta-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-size: 12px;
+  color: var(--secondary);
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px 8px;
+  line-height: 1.5;
+}
+
+.entry-summary {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--content);
+}
+
+.empty {
+  background: var(--entry);
+  border-radius: var(--radius);
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.empty p {
+  margin: 0;
+}
+
+.empty-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.empty-hint {
+  margin-top: 6px !important;
+  font-size: 14.5px;
+  color: var(--secondary);
+}
+
+/* ---------- article / page ---------- */
+
+.post-single {
+  padding-top: 4px;
+}
+
+.post-header {
+  margin-bottom: 32px;
+}
+
+.post-header h1 {
+  margin: 0 0 12px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
+
+.post-content {
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.post-content > :first-child {
+  margin-top: 0;
+}
+
+.post-content p {
+  margin: 1.1em 0;
+}
+
+.post-content h2 {
+  margin: 2em 0 0.7em;
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--primary);
+}
+
+.post-content h3 {
+  margin: 1.7em 0 0.6em;
+  font-size: 20px;
+  line-height: 1.35;
+  color: var(--primary);
+}
+
+.post-content h4 {
+  margin: 1.5em 0 0.5em;
+  font-size: 17.5px;
+  color: var(--primary);
+}
+
+.post-content ul,
+.post-content ol {
+  margin: 1em 0;
+  padding-left: 1.5em;
+}
+
+.post-content li {
+  margin: 0.35em 0;
+}
+
+.post-content li > p {
+  margin: 0.4em 0;
+}
+
+.post-content a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--secondary);
+  transition: text-decoration-color var(--tr);
+}
+
+.post-content a:hover {
+  text-decoration-color: var(--primary);
+}
+
+.post-content strong {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.post-content blockquote {
+  margin: 1.3em 0;
+  padding: 2px 0 2px 18px;
+  border-left: 3px solid var(--border);
+  color: var(--secondary);
+}
+
+.post-content blockquote p {
+  margin: 0.4em 0;
+}
+
+.post-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.post-content hr {
+  margin: 2.2em 0;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+.post-content code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.post-content pre {
+  margin: 1.3em 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.55;
+  background: var(--code-block-bg);
+  color: var(--code-block-fg);
+  border-radius: var(--radius);
+}
+
+.post-content pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+  color: inherit;
+}
+
+.post-content table {
+  width: 100%;
+  margin: 1.3em 0;
+  border-collapse: collapse;
+  font-size: 15px;
+  display: block;
+  overflow-x: auto;
+}
+
+.post-content th,
+.post-content td {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.post-content th {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.post-content kbd {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--entry);
+}
+
+.post-footer {
+  margin-top: 44px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.back-link {
+  font-size: 14.5px;
+  color: var(--secondary);
+  transition: color var(--tr);
+}
+
+.back-link:hover {
+  color: var(--primary);
+}
+
+/* ---------- footer ---------- */
+
+.footer {
+  margin-top: auto;
+  padding: 22px 0 30px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 640px) {
+  .header {
+    padding: 22px 0;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .menu {
+    gap: 14px;
+  }
+
+  .menu a,
+  .menu button {
+    font-size: 14px;
+  }
+
+  .menu .menu-rss {
+    display: none;
+  }
+
+  .home-header h1 {
+    font-size: 24px;
+  }
+
+  .home-header p {
+    font-size: 15.5px;
+  }
+
+  .post-entry {
+    padding: 16px 18px;
+  }
+
+  .entry-title {
+    font-size: 17.5px;
+  }
+
+  .post-header h1 {
+    font-size: 26px;
+  }
+
+  .post-content {
+    font-size: 16px;
+  }
+}

@@ -1,12 +1,15 @@
 ---
 layout: page
-title: About
+lang: fr
+ref: about
+title: À propos
+permalink: /about/
 ---
 
-Salut, moi c'est Wil.
+Salut, moi c'est Wilson.
 
-Je gratte des systèmes, je lis des rapports, je casse des choses dans des labos et parfois dans la vraie vie quand un programme de bug bounty me le permet. Ce blog, c'est mon carnet de bord : des notes prises sur le terrain, écrites pour être relues dans six mois sans avoir à tout réapprendre.
+Je gratte des systèmes, je lis des rapports, je casse des choses dans des labos — et parfois dans la vraie vie quand un programme me le permet. Ce blog, c'est mon carnet de bord : des notes prises sur le terrain, écrites pour être relues dans six mois sans avoir à tout réapprendre.
 
-Pas de veille recyclée ici. Que du concret : du code, des payloads, des erreurs que j'ai faites et ce qu'elles m'ont appris.
+Pas de veille recyclée. Du concret : du code, des payloads, des erreurs que j'ai faites et ce qu'elles m'ont appris.
 
-Cite-moi, corrige-moi, contacte-moi — tout passe par [GitHub](https://github.com/r0st0v4).
+Contact : [GitHub](https://github.com/r0st0v4).
