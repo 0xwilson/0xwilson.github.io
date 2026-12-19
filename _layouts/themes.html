@@ -23,7 +23,7 @@ layout: default
   {%- assign cnt = 0 -%}
   {%- for p in posts -%}{%- if p.tags contains tag -%}{%- assign cnt = cnt | plus: 1 -%}{%- endif -%}{%- endfor -%}
   <section class="theme-block" id="{{ tag | escape }}">
-    <h2 class="theme-name">#{{ tag }}<span class="theme-count">{{ cnt }} {{ t.nav_posts | downcase }}</span></h2>
+    <h2 class="theme-name">#{{ tag }}<span class="theme-count">{{ cnt }} {% if cnt == 1 %}{{ t.article_one }}{% else %}{{ t.article_many }}{% endif %}</span></h2>
     <ul class="theme-posts">
       {%- for post in posts -%}
       {%- if post.tags contains tag %}
