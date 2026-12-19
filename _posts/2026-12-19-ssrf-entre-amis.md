@@ -66,17 +66,15 @@ Il répond à 23h29 :
 
 > **le dev, 30/11, 23h29**
 >
-> yo mon bro ! ça va tranquille et toi ? woow bien vu ça doit faire un moment que c'est là ça en plus, j'ai fixé avec une fonction de contrôle j'espère que c'est suffisant, si jamais tu réutilises à l'occase hésite pas à me dire ! merci beaucoup khey
+> yo mon bro ! ça va tranquille et toi ? woow bien vu, ça doit faire un moment que c'est là… j'ai mis une fonction de contrôle, si jamais tu réutilises à l'occase hésite pas à me dire ! merci beaucoup khey
 
-Deux choses à décortiquer.
+Franchement, réflexe de patron : il remercie, il prend le truc au sérieux, il corrige, et il me dit de repasser s'il y a besoin. Y'a rien à redire. Ce qui m'a marqué, c'est plutôt moi : quand on répare tard, à froid, après la surprise, on fait au mieux avec ce qu'on a. Moi non plus je n'ai pas toujours relu toute la chaîne avant de dire « c'est bon, c'est fix ».
 
-La sienne d'abord : « j'espère que c'est suffisant ». Qui dit « j'espère » n'a pas testé. C'est le biais d'optimisme, celui qui nous fait croire que notre correction tient parce qu'on l'a écrite et qu'elle est propre. Le patch est devenu un anxiolytique : il calme l'angoisse de celui qui code plus qu'il ne bloque celui qui attaque. On ne code pas contre le bug, on code contre sa propre peur de s'être planté.
-
-Et c'est exactement ce qui s'est passé. Une fonction de contrôle avait été posée. Elle était efficace contre ce que je lui avais montré.
+Le repère que je me suis gardé depuis : quand mon cerveau pense « ça devrait suffire », c'est le moment de tester. C'est le biais d'optimisme, celui qui nous fait croire qu'une correction tient parce qu'on l'a posée. Il est tellement universel que je préfère le prendre comme un signal d'alarme que comme un défaut. Et la porte qu'il a laissée ouverte, « dis-moi si tu repasses dessus », c'est exactement comme ça qu'un fix tient sur la durée.
 
 ![Autopsie de mon cerveau à 23h29]({{ '/assets/img/ssrf-brain.png' | relative_url }})
 
-La deuxième chose, c'est moi. À 23h29, ma curiosité ne s'est pas éteinte. Elle s'est déplacée : « si c'est là depuis des mois, est-ce que c'est encore là ? ». Je me suis réveillé le lendemain avec une seule question en tête.
+Et à 23h29, ma curiosité ne s'est pas éteinte. Elle s'est déplacée : « si c'est là depuis des mois, est-ce que c'est encore là ? ». Je me suis réveillé le lendemain avec une seule question en tête.
 
 ## Le matin du 1er, 8h47
 
@@ -114,7 +112,7 @@ Et il y a l'autre versant : le droit de s'arrêter. Ma curiosité aurait pu me p
 
 ## Comment fixer proprement
 
-Mon pote a dit qu'il renforcerait. Tant mieux, parce que filtrer les IP directes, c'est un pansement sur une hémorragie. Voilà ce que je lui ai conseillé, et ce que je répéterais à n'importe qui :
+Mon pote a dit qu'il renforcerait quand il aurait un moment. Voilà ce que je lui ai proposé, et ce que je répéterais à n'importe qui :
 
 1. **Ne pas accepter d'URL du tout, quand c'est possible.** Le plus solide : accepter un identifiant de vidéo et reconstruire l'URL côté serveur. Ce que tu ne laisses pas entrer, tu n'as pas à le filtrer.
 2. **Whitelist stricte, pas liste noire.** Schéma `https`, hôte exact dans une liste finie, port autorisé. Pas de `contains('youtube.com')`. Une liste noire se contourne par des encodages, des variantes d'IP, des sous-domaines.
@@ -174,7 +172,7 @@ Le serveur n'est pas méchant. Il est obéissant. Il n'a pas de mauvaises intent
 
 Un bug signalé, c'est un cadeau qu'on fait à quelqu'un. Le dire au bon moment, avec les bons mots, c'est le papier cadeau. Et recevoir ce cadeau sans monter sur ses grands chevaux, c'est peut-être le plus dur des deux.
 
-La prochaine fois que vous verrez un champ qui prend une URL, posez-vous une seule question : où est-ce que ça finit, exactement ? Et la prochaine fois qu'un pote vous envoie un curl un dimanche soir, ne répondez pas « j'espère que c'est suffisant ». Testez le bypass, et remerciez-le.
+La prochaine fois que vous verrez un champ qui prend une URL, posez-vous une seule question : où est-ce que ça finit, exactement ? Et la prochaine fois qu'un pote vous envoie un curl un dimanche soir, prenez-le comme ce que c'est : une main tendue. Serrez-la, corrigez à deux, et remerciez-le. Un bug, ça se partage. C'est comme ça qu'il devient moins grave.
 
 **Pour aller plus loin**
 

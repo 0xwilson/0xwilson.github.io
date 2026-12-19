@@ -67,17 +67,15 @@ He replies at 11:29 pm:
 
 > **the dev, Nov 30, 11:29 pm** *(translated from French)*
 >
-> yo bro! I'm good, you? woow nice catch, that's probably been there for a while too, I fixed it with a control function, I hope that's enough, if you ever reuse it sometime don't hesitate to tell me! thanks a lot man
+> yo bro! I'm good, you? woow nice catch, that's probably been there for a while… I put a control function in, if you ever reuse the site don't hesitate to tell me! thanks a lot man
 
-Two things to unpack.
+Honestly, model reaction: he says thanks, takes it seriously, fixes it, and tells me to reach out again if needed. Nothing to add. What stuck with me was about me, not him: when you fix something late, cold, after the surprise, you do the best you can with what you have. I haven't always re-read the whole chain before saying "done, fixed" either.
 
-His first: "I hope that's enough". Whoever says "I hope" hasn't tested it. That's optimism bias, the one that makes us believe our fix holds because we wrote it and it looks clean. The patch became a painkiller: it soothes the coder's anxiety more than it blocks the attacker. We don't code against the bug, we code against our own fear of having screwed up.
-
-And that's exactly what happened. A control function had been put in place. It was effective against what I had shown him.
+The marker I've kept since: when my brain thinks "that should be enough", that's the moment to test. That's optimism bias, the one that makes us believe a fix holds because we put it there. It's so universal I'd rather use it as an alarm bell than call it a flaw. And the door he left open, "tell me if you ever reuse it", is exactly how a fix holds over time.
 
 ![Autopsy of my brain at 11:29 pm]({{ '/assets/img/ssrf-brain-en.png' | relative_url }})
 
-The second thing is me. At 11:29 pm, my curiosity didn't go out. It moved: "if it's been there for months, is it still there?". I woke up the next morning with a single question in my head.
+And at 11:29 pm, my curiosity didn't go out either. It moved: "if it's been there for months, is it still there?". I woke up the next morning with a single question in my head.
 
 ## The next morning, 8:47 am
 
@@ -115,7 +113,7 @@ And there's the other side: the right to stop. My curiosity could have pushed me
 
 ## How to fix it properly
 
-My friend said he would reinforce it. Good, because filtering direct IPs is a band-aid on a hemorrhage. Here's what I advised him, and what I'd repeat to anyone:
+My friend said he'd reinforce it when he gets a moment. Here's what I suggested to him, and what I'd repeat to anyone:
 
 1. **Don't accept a URL at all, when you can.** The strongest option: accept a video identifier and rebuild the URL on the server side. What you don't let in, you don't have to filter.
 2. **Strict allowlist, not a denylist.** `https` scheme, exact host from a finite list, allowed port. No `contains('youtube.com')`. A denylist gets bypassed with encodings, IP variants, subdomains.
@@ -175,7 +173,7 @@ The server isn't mean. It's obedient. It has no bad intentions. It just learned 
 
 A reported bug is a gift you give someone. Saying it at the right time, with the right words, is the wrapping paper. And receiving that gift without getting on your high horse is maybe the harder half.
 
-Next time you see a field that takes a URL, ask yourself one question: where does this actually end up? And next time a friend sends you a curl on a Sunday night, don't answer "I hope that's enough". Test the bypass, and thank them.
+Next time you see a field that takes a URL, ask yourself one question: where does this actually end up? And next time a friend sends you a curl on a Sunday night, take it for what it is: a hand held out. Shake it, fix it together, and thank them. A bug is meant to be shared. That's how it gets smaller.
 
 **Further reading**
 
