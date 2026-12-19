@@ -1,6 +1,7 @@
 ---
 layout: page
 lang: en
+image: /assets/img/og/home-en.png
 ref: about
 title: About
 permalink: /en/about/

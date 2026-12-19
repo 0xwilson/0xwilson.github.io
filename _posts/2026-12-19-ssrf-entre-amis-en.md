@@ -3,6 +3,7 @@ title: "An SSRF between friends, or the psychology of an overly trusting server"
 description: "How a slightly twisted URL turned my friend's server into a travel agent, and what human psychology has to do with it."
 lang: en
 ref: ssrf-entre-amis
+image: /assets/img/og/ssrf-entre-amis-en.png
 category: web
 permalink: /en/posts/ssrf-entre-amis/
 date: 2026-12-19 18:00:00 +0100

@@ -15,7 +15,11 @@ _includes/           head, header (nav + switch langue + theme + hamburger), foo
 assets/css/style.css thème (variables CSS light/dark, responsive)
 assets/js/blog.js    theme toggle, menu mobile, filtre par catégorie, barre de lecture
 assets/img/          visuels des articles (gifs/png)
-assets/favicon.svg
+assets/img/og/       images Open Graph 1200x630 (1 par article FR/EN + accueil)
+assets/favicon.svg   icone SVG (prompt ">_" orange sur fond sombre)
+favicon.ico          icone multi-tailles à la racine (16/32/48)
+site.webmanifest     manifest PWA (icones 192/512, theme sombre)
+assets/img/apple-touch-icon.png, favicon-32.png, icon-192.png, icon-512.png
 index.html           accueil FR   -> /            (filtre : /?cat=web)
 en/index.html        accueil EN   -> /en/         (filtre : /en/?cat=web)
 categories.html      catégories FR -> /categories/
@@ -102,6 +106,8 @@ Règles :
 - Footer : GitHub, HackerOne, RSS.
 - Page 404 perso.
 - Switch de langue dans le header : traduction si `ref` correspond, sinon accueil de l'autre langue.
+- **Métadonnées** : `jekyll-seo-tag` + `theme-color` clair/sombre, `color-scheme`, `hreflang` fr/en (d'après `ref`), `og:locale:alternate`, icônes complètes (ico + svg + png + apple-touch + manifest).
+- **Images Open Graph 1200x630** dans `assets/img/og/`, une par article FR et EN (`<ref>.png`, `<ref>-en.png`) plus `home.png` / `home-en.png`. Elles sont référencées par `image:` dans le front matter des posts et des pages (générées au script, à refaire si un titre change).
 
 ## Local
 

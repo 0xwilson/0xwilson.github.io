@@ -3,6 +3,7 @@ title: "Tout est une expression : la beauté du JS dans les XSS"
 description: "Oublie DOM, reflected, stored : ici on parle payloads. Des fonctions qu'on appelle de dix façons, des chaînes qui sortent de nulle part, et une payload de 2021 qui a eu raison d'un WAF de CloudFront."
 lang: fr
 ref: xss-exotique
+image: /assets/img/og/xss-exotique.png
 category: web
 date: 2026-12-19 20:00:00 +0100
 tags: [xss, js, psychologie]

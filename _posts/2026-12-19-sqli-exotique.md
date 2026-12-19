@@ -3,6 +3,7 @@ title: "GBK et autres malentendus : l'exotisme d'une SQLi"
 description: "Quand une base entend autre chose que ce que tu as écrit : un quote qui devient un caractère chinois, une injection qui dort, et quatre façons de finir sur la machine."
 lang: fr
 ref: sqli-exotique
+image: /assets/img/og/sqli-exotique.png
 category: web
 date: 2026-12-19 19:00:00 +0100
 tags: [sqli, psychologie]

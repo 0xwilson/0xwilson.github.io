@@ -3,6 +3,7 @@ title: "Everything is an expression: the beauty of JS in XSS"
 description: "Forget DOM, reflected, stored: here we talk payloads. Functions you can call in ten different ways, strings conjured out of nowhere, and a 2021 payload that got the better of a CloudFront WAF."
 lang: en
 ref: xss-exotique
+image: /assets/img/og/xss-exotique-en.png
 category: web
 permalink: /en/posts/xss-exotique/
 date: 2026-12-19 20:00:00 +0100

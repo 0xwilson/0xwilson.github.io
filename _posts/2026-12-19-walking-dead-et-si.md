@@ -3,6 +3,7 @@ title: "Walking Dead, et si… ? Ce que la science dit vraiment sur un virus zom
 description: "Un virus qui rend fou, qui fait mordre, qui se transmet par la salive : on a demandé à la science si le scénario de Walking Dead tient debout. Spoiler : la nature a déjà essayé, et l'IA vient de bouger une pièce du puzzle."
 lang: fr
 ref: walking-dead-et-si
+image: /assets/img/og/walking-dead-et-si.png
 category: science
 date: 2026-12-19 22:00:00 +0100
 tags: [zombie, biologie, ia, psychologie]

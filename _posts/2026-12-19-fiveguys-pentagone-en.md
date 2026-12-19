@@ -3,6 +3,7 @@ title: "Five Guys, the Pentagon and me: how a fast-food alias ended up in a DC3 
 description: "At 17, I was picked as the U.S. Department of Defense's researcher of the month on HackerOne. The story of a burger alias, a lot of tryhard, and a scoreboard you have to read properly."
 lang: en
 ref: fiveguys-pentagone
+image: /assets/img/og/fiveguys-pentagone-en.png
 category: bug-bounty
 permalink: /en/posts/fiveguys-pentagone/
 date: 2026-12-19 21:00:00 +0100

@@ -3,6 +3,7 @@ title: "GBK and other misunderstandings: the exotic side of SQLi"
 description: "When a database hears something other than what you wrote: a quote that turns into a Chinese character, an injection that sleeps, and four ways to end up on the machine."
 lang: en
 ref: sqli-exotique
+image: /assets/img/og/sqli-exotique-en.png
 category: web
 permalink: /en/posts/sqli-exotique/
 date: 2026-12-19 19:00:00 +0100

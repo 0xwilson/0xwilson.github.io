@@ -1,8 +1,41 @@
+{%- assign cur_lang = page.lang | default: 'fr' -%}
+{%- assign other_lang = 'en' -%}
+{%- if cur_lang == 'en' -%}{%- assign other_lang = 'fr' -%}{%- endif -%}
+{%- assign alt = nil -%}
+{%- if page.ref -%}
+  {%- if page.collection == 'posts' -%}
+    {%- assign alt = site.posts | where: "ref", page.ref | where: "lang", other_lang | first -%}
+  {%- else -%}
+    {%- assign alt = site.pages | where: "ref", page.ref | where: "lang", other_lang | first -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign other_home_page = site.pages | where: "lang", other_lang | where: "layout", "home" | first -%}
+{%- assign other_home_url = other_home_page.url | default: '/en/' -%}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1e20" media="(prefers-color-scheme: dark)">
   {% seo %}
+  <meta name="author" content="{{ site.author }}">
+  <meta name="application-name" content="{{ site.title }}">
+  <meta name="apple-mobile-web-app-title" content="0xwilson">
+  {%- unless page.ref == 'notfound' %}
+  <link rel="alternate" hreflang="{{ cur_lang }}" href="{{ page.url | absolute_url }}">
+  {%- if alt %}
+  <link rel="alternate" hreflang="{{ other_lang }}" href="{{ alt.url | absolute_url }}">
+  <meta property="og:locale:alternate" content="{{ other_lang }}">
+  {%- elsif page.layout == 'home' %}
+  <link rel="alternate" hreflang="{{ other_lang }}" href="{{ other_home_url | absolute_url }}">
+  <meta property="og:locale:alternate" content="{{ other_lang }}">
+  {%- endif %}
+  {%- endunless %}
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="icon" href="{{ '/assets/img/favicon-32.png' | relative_url }}" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+  <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <script>

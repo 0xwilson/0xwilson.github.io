@@ -3,6 +3,7 @@ title: "Une SSRF entre amis, ou la psychologie du serveur trop confiant"
 description: "Comment une URL un peu tordue a transformé le serveur d'un pote en agent de voyage, et ce que la psychologie humaine a à voir là-dedans."
 lang: fr
 ref: ssrf-entre-amis
+image: /assets/img/og/ssrf-entre-amis.png
 category: web
 date: 2026-12-19 18:00:00 +0100
 tags: [ssrf, psychologie]
