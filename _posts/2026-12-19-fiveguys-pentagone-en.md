@@ -70,7 +70,7 @@ The report that set it all off is an administration authentication bypass. Criti
 
 That's it. Two hidden fields, one POST, one refresh. The report is called "Administration Authentication Bypass on [redacted]", it was rated Critical, fixed, and it's public on HackerOne since April 20, 2021.
 
-And the most honest part of it: back then, I would have been unable to explain *why* it logged me in. I'd still be unable to today. I knew it worked, I had the PoC, I had the video. Maybe that's what I remember most: **you don't need to understand everything to find something.** A hunch that something's off, a test, a proof. Understanding comes later, or never. The bug, meanwhile, was already fixed.
+And the most honest part of it: at the time, I didn't have the whole explanation in my head. I knew it worked, I had the PoC, I had the video. Maybe that's what I remember most: **you don't need to understand everything to find something.** A hunch that something's off, a test, a proof. Understanding comes later. Today I know exactly why it logged me in, and the bug, meanwhile, was already fixed.
 
 ## The scoreboard
 

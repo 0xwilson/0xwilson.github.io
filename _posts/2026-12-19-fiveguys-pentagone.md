@@ -69,7 +69,7 @@ Le rapport qui a tout déclenché, c'est un contournement d'authentification d'a
 
 Voilà. Deux champs cachés, un POST, un refresh. Le rapport s'appelle « Administration Authentication Bypass on [site masqué] », il a été classé Critical, corrigé, et il est public sur HackerOne depuis le 20 avril 2021.
 
-Et le plus honnête dans tout ça : à l'époque, j'aurais été incapable d'expliquer *pourquoi* ça me connectait. Je serais encore incapable de le faire aujourd'hui. Je savais que ça marchait, j'avais le PoC, j'avais la vidéo. C'est peut-être ça que je retiens le plus : **on n'a pas besoin de tout comprendre pour trouver.** Une intuition qu'un truc cloche, un test, une preuve. La compréhension, elle vient après, ou elle ne vient pas. Le bug, lui, était déjà corrigé entre-temps.
+Et le plus honnête dans tout ça : sur le moment, je n'avais pas toute l'explication en tête. Je savais que ça marchait, j'avais le PoC, j'avais la vidéo. C'est peut-être ça que je retiens le plus : **on n'a pas besoin de tout comprendre pour trouver.** Une intuition qu'un truc cloche, un test, une preuve. La compréhension vient après. Aujourd'hui, je sais très bien pourquoi ça me connectait, et le bug, lui, était déjà corrigé entre-temps.
 
 ## Le tableau de chasse
 
