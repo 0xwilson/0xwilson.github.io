@@ -1,6 +1,6 @@
 ---
 title: "Five Guys, le Pentagone et moi : comment un pseudo de fast-food a fini dans un tweet du DC3"
-description: "À 17 ans, j'ai été élu chercheur du mois du Department of Defense sur HackerOne. L'histoire d'un pseudo de hamburger, de beaucoup de tryhard, et d'un classement qui ne veut rien dire."
+description: "À 17 ans, j'ai été élu chercheur du mois du Department of Defense sur HackerOne. L'histoire d'un pseudo de hamburger, de beaucoup de tryhard, et d'un tableau de stats qu'il faut savoir lire."
 lang: fr
 ref: fiveguys-pentagone
 date: 2026-12-19 22:00:00 +0100
@@ -71,25 +71,23 @@ Voilà. Deux champs cachés, un POST, un refresh. Le rapport s'appelle « Admini
 
 Et le plus honnête dans tout ça : à l'époque, j'aurais été incapable d'expliquer *pourquoi* ça me connectait. Je serais encore incapable de le faire aujourd'hui. Je savais que ça marchait, j'avais le PoC, j'avais la vidéo. C'est peut-être ça que je retiens le plus : **on n'a pas besoin de tout comprendre pour trouver.** Une intuition qu'un truc cloche, un test, une preuve. La compréhension, elle vient après, ou elle ne vient pas. Le bug, lui, était déjà corrigé entre-temps.
 
-## La chute (ou « tout ça pour ça »)
+## Le tableau de chasse
 
 Le 3 mai 2021, le DC3 publie le tweet. Le 4 mai, Code and Dagger, une newsletter sécu américaine, le reprend dans un article sur Hack the Pentagon : « Looking at you, fiveguyslover… ». En quelques heures, des gens que je ne connais pas écrivent mon pseudo dans la même phrase que le ministère de la Défense.
 
-Ma réaction franche ? J'étais content. Vraiment. Et aussi un peu déçu.
-
-Parce qu'au bout, quand la plateforme te résume sur ton profil, ça donne ça :
+Ma réaction franche ? J'étais content. Vraiment. Et aussi un peu surpris, parce que sur le moment, je n'avais pas réalisé un truc en regardant les chiffres de mon profil :
 
 ![Le tableau de chasse]({{ '/assets/img/fiveguys-stats.png' | relative_url }})
 
-Rang 46 sur 50 sur le programme du DoD. 270 points de réputation. 8 thanks reçus.
+46 sur 50, ce n'est pas « 46e sur 50 ». C'est 46 rapports valides sur 50 envoyés. Un winrate de 92 %. 270 de réputation, 8 mercis reçus.
 
-Voilà. C'est les chiffres. Le titre de chercheur du mois, le tweet, l'article, les nuits blanches sur Burp, le récon, les payloads… et sur mon profil, ça se résume à un 46/50 et 270 points.
+Au début, j'ai regardé les petits chiffres. 270 de réputation, 8 thanks, ça paraissait maigre pour des nuits blanches sur Burp, du récon et des payloads. Le piège de la gamification : on te donne un score, un classement, un compteur de mercis, et ton cerveau les traite comme une mesure de ta valeur.
 
-C'est le piège de la gamification, et je suis tombé dedans comme tout le monde. On te donne un score, un classement, un compteur de mercis, et ton cerveau les traite comme une mesure de ta valeur. On regarde le 46/50 comme un mauvais bulletin, alors que le vrai bulletin est ailleurs : un système de l'armée américaine vient de corriger une faille critique grâce à toi.
+Sauf que le vrai chiffre, c'est le 46/50. Quarante-six fois sur cinquante, un analyste du DoD a lu mon rapport, rejoué mon PoC, et répondu « validé ». Un truc a été corrigé. Un winrate de 92 % avant mes 18 ans, sur le programme du ministère de la Défense américain. Franchement, ça fait un beau winrate.
 
-Côté psycho, c'est de l'ancrage pur : le premier chiffre qu'on te montre devient la vérité. Et le biais de récence fait le reste : la dernière chose que tu vois, c'est ce tableau de stats, pas le critical que tu viens de faire corriger.
+Côté psycho, c'est de l'ancrage, mais à l'envers : on choisit le chiffre qui fait le plus mal, ou qui brille le plus, au lieu de celui qui raconte le mieux ce qu'on a fait. Le 8 thanks, on le lit comme un bulletin ; le 46/50, c'est 92 % de réussite. Il suffit de savoir dans quel sens lire.
 
-Ce que le classement ne mesure pas : les nuits blanches qui t'ont appris le métier. La confiance que tu as prise. Le fait que, cinq ans plus tard, tu peux encore raconter comment tu as trouvé une XML injection, et pourquoi ça fait un truc. Et ce moment précis où le collaborator affiche une ligne : quelqu'un, quelque part, est venu. Ça, c'est un truc que je ne peux pas expliquer avec un chiffre.
+Ce que le tableau ne mesure pas : les nuits blanches qui t'ont appris le métier. La confiance que tu as prise. Le fait que, cinq ans plus tard, tu peux encore raconter comment tu as trouvé une XML injection, et pourquoi ça fait un truc. Et ce moment précis où le collaborator affiche une ligne : quelqu'un, quelque part, est venu. Ça, c'est un truc que je ne peux pas expliquer avec un chiffre.
 
 ## Les codes, et pourquoi je les ai cassés exprès
 
@@ -109,7 +107,7 @@ Je ne sais pas si j'aurai un jour une autre occasion de foutre une usine de hamb
 
 Si tu dois retenir un truc de cette histoire, que ce ne soit pas « il a été chercheur du mois du DoD à 17 ans ». C'est plutôt : un ado avec des outils gratuits, un pseudo ridicule et aucun titre sérieux a trouvé une faille critique chez un des plus gros systèmes du monde. Pas parce qu'il était exceptionnel. Parce qu'il a essayé beaucoup, qu'il a écrit des rapports propres, et qu'il n'a pas eu peur d'envoyer.
 
-Le vrai titre, ce n'est pas le 46/50. C'est le tweet. Et le tweet, il s'appelle Five Guys Lover.
+Le vrai titre, ce n'est pas une ligne de stats. C'est le tweet. Et le tweet, il s'appelle Five Guys Lover.
 
 **Pour aller plus loin**
 

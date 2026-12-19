@@ -1,6 +1,6 @@
 ---
 title: "Five Guys, the Pentagon and me: how a fast-food alias ended up in a DC3 tweet"
-description: "At 17, I was picked as the U.S. Department of Defense's researcher of the month on HackerOne. The story of a burger alias, a lot of tryhard, and a scoreboard that means nothing."
+description: "At 17, I was picked as the U.S. Department of Defense's researcher of the month on HackerOne. The story of a burger alias, a lot of tryhard, and a scoreboard you have to read properly."
 lang: en
 ref: fiveguys-pentagone
 permalink: /en/posts/fiveguys-pentagone/
@@ -72,25 +72,23 @@ That's it. Two hidden fields, one POST, one refresh. The report is called "Admin
 
 And the most honest part of it: back then, I would have been unable to explain *why* it logged me in. I'd still be unable to today. I knew it worked, I had the PoC, I had the video. Maybe that's what I remember most: **you don't need to understand everything to find something.** A hunch that something's off, a test, a proof. Understanding comes later, or never. The bug, meanwhile, was already fixed.
 
-## The comedown (or "all that for this")
+## The scoreboard
 
 On May 3, 2021, DC3 posts the tweet. On May 4, Code and Dagger, an American security newsletter, picks it up in an article about Hack the Pentagon: "Looking at you, fiveguyslover…". Within hours, people I've never met write my alias in the same sentence as the Department of Defense.
 
-My honest reaction? I was happy. Really. And also a little disappointed.
-
-Because in the end, when the platform sums you up on your profile, this is what you get:
+My honest reaction? I was happy. Really. And also a bit surprised, because when I looked at the numbers on my profile, I hadn't realised one thing:
 
 ![The scoreboard]({{ '/assets/img/fiveguys-stats-en.png' | relative_url }})
 
-Rank 46 out of 50 on the DoD program. 270 reputation points. 8 thanks received.
+46 out of 50 doesn't mean "46th out of 50". It means 46 valid reports out of 50 submitted. A 92% winrate. 270 reputation, 8 thanks received.
 
-There. Those are the numbers. The researcher of the month title, the tweet, the article, the sleepless nights on Burp, the recon, the payloads… and on my profile, it comes down to a 46/50 and 270 points.
+At first I stared at the small numbers. 270 reputation, 8 thanks, that felt thin for sleepless nights on Burp, recon and payloads. The gamification trap: they give you a score, a ranking, a counter of thanks, and your brain treats them as a measure of your worth.
 
-That's the gamification trap, and I fell into it like everyone else. They give you a score, a ranking, a counter of thanks, and your brain treats them as a measure of your worth. You stare at the 46/50 like a bad report card, when the real report card sits somewhere else: a U.S. Army system just fixed a critical flaw thanks to you.
+Except the real number is the 46/50. Forty-six times out of fifty, a DoD analyst read my report, replayed my PoC and answered "validated". Something got fixed. A 92% winrate before I turned 18, on the U.S. Department of Defense program. Honestly, that's a pretty nice winrate.
 
-On the psychology side, that's pure anchoring: the first number you're shown becomes the truth. And recency bias does the rest: the last thing you see is that stats card, not the critical you just got fixed.
+On the psychology side, that's anchoring, but upside down: we pick the number that hurts the most, or shines the most, instead of the one that best tells what we did. The 8 thanks, we read it like a report card; the 46/50 is 92% success. You just have to know which way to read it.
 
-What the ranking doesn't measure: the sleepless nights that taught you the craft. The confidence you gained. The fact that, five years later, you can still tell how you found an XML injection, and why it does a thing. And that exact moment when the collaborator shows a line: someone, somewhere, came. That's something I can't explain with a number.
+What the scoreboard doesn't measure: the sleepless nights that taught you the craft. The confidence you gained. The fact that, five years later, you can still tell how you found an XML injection, and why it does a thing. And that exact moment when the collaborator shows a line: someone, somewhere, came. That's something I can't explain with a number.
 
 ## The codes, and why I broke them on purpose
 
@@ -110,7 +108,7 @@ I don't know if I'll ever get another chance to put a burger joint next to the P
 
 If you take one thing from this story, let it not be "he was DoD researcher of the month at 17". Let it be this: a teenager with free tools, a ridiculous alias and no serious credentials found a critical flaw in one of the biggest systems in the world. Not because he was exceptional. Because he tried a lot, wrote clean reports, and wasn't afraid to hit send.
 
-The real title isn't the 46/50. It's the tweet. And the tweet's name is Five Guys Lover.
+The real title isn't a line on a stats screen. It's the tweet. And the tweet's name is Five Guys Lover.
 
 **Further reading**
 
