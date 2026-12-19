@@ -40,7 +40,7 @@ The closest thing to a zombie in real life is rabies. The virus does exactly wha
 
 At that point, some animals and humans switch to the "furious" form: agitation, aggression, loss of fear, unprovoked biting, spasms, foaming. The carnivores concerned attack anything that moves. Incubation runs from a few weeks to several months. And once symptoms appear, it's almost always fatal ([WHO](https://www.who.int/news-room/fact-sheets/detail/rabies), [Nature Reviews Disease Primers](https://www.nature.com/articles/nrdp201791)).
 
-So yes: bite, saliva, brain, aggression, transmission. Rabies ticks almost everything. Why doesn't it make a horde? Because it kills, within days. And because it's badly built for pandemics: transmission only through saliva and bites, long incubation, and no human-to-human transmission through bites or saliva has ever been confirmed. The only documented human-to-human cases go through organ or tissue transplants, and they are vanishingly rare: in December 2025, the CDC described the fourth such event in the United States since 1978, a transplanted kidney that killed its recipient ([MMWR](https://cdc.gov/mmwr/volumes/74/wr/mm7439a1.htm)).
+So yes: bite, saliva, brain, aggression, transmission. Rabies ticks almost everything. Why doesn't it make a horde? Because it kills, within days. And because it's badly built for pandemics: transmission only through saliva and bites, long incubation, and no human-to-human transmission through bites or saliva has ever been confirmed. The only documented human-to-human cases go through organ or tissue transplants, and they are vanishingly rare: in December 2025, the CDC described the fourth such event in the United States since 1978, a transplanted kidney that killed its recipient ([MMWR](https://pmc.ncbi.nlm.nih.gov/articles/pmid/41343342)).
 
 The Walking Dead zombie would be rabies if it could behave itself. It can't.
 
@@ -111,7 +111,7 @@ If you take one thing away: the monster doesn't need to be dead. It just needs t
 - WHO, [Rabies](https://www.who.int/news-room/fact-sheets/detail/rabies)
 - [Rabies](https://www.nature.com/articles/nrdp201791), *Nature Reviews Disease Primers*, 2017
 - [Social effects of rabies infection in male vampire bats](https://pmc.ncbi.nlm.nih.gov/articles/PMC9449815/), *Biology Letters*, 2022
-- Earnest et al., [Human-to-Human Rabies Transmission via Solid Organ Transplantation from a Donor with Undiagnosed Rabies, United States, October 2024-February 2025](https://cdc.gov/mmwr/volumes/74/wr/mm7439a1.htm), *MMWR*, 2025
+- Earnest et al., [Human-to-Human Rabies Transmission via Solid Organ Transplantation from a Donor with Undiagnosed Rabies, United States, October 2024-February 2025](https://pmc.ncbi.nlm.nih.gov/articles/pmid/41343342), *MMWR*, 2025
 - [Three-dimensional visualization and a deep-learning model reveal complex fungal parasite networks in behaviorally manipulated ants](https://www.pnas.org/doi/10.1073/pnas.1711673114), *PNAS*, 2017
 - [Species-specific ant brain manipulation by a specialized fungal parasite](https://link.springer.com/article/10.1186/s12862-014-0166-3), *BMC Evolutionary Biology*, 2014
 - [Behavioral biology of Toxoplasma gondii infection](https://parasitesandvectors.biomedcentral.com/articles/10.1186/s13071-020-04528-x), *Parasites & Vectors*, 2021

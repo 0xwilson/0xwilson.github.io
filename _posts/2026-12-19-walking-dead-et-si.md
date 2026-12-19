@@ -39,7 +39,7 @@ Le plus proche du zombie dans la vraie vie, c'est la rage. Le virus fait exactem
 
 À ce stade, une partie des animaux et des humains passe en forme « furieuse » : agitation, agressivité, perte de la peur, morsures non provoquées, spasmes, bave. Les carnivores concernés attaquent tout ce qui bouge. L'incubation va de quelques semaines à plusieurs mois. Et une fois les symptômes déclarés, c'est presque toujours fatal ([OMS](https://www.who.int/news-room/fact-sheets/detail/rabies), [Nature Reviews Disease Primers](https://www.nature.com/articles/nrdp201791)).
 
-Donc oui : morsure, salive, cerveau, agressivité, transmission. La rage coche presque tout. Pourquoi elle ne fait pas de horde ? Parce qu'elle tue, en quelques jours. Et parce qu'elle est mal fichue pour faire des pandémies : transmission par salive et morsure uniquement, incubation longue, et aucune transmission humain-humain par morsure ou salive n'a jamais été confirmée. Les seules transmissions interhumaines documentées passent par des greffes d'organes ou de tissus, des cas rarissimes : en décembre 2025, le CDC a décrit le quatrième événement de ce type aux États-Unis depuis 1978, un rein transplanté qui a tué son receveur ([MMWR](https://cdc.gov/mmwr/volumes/74/wr/mm7439a1.htm)).
+Donc oui : morsure, salive, cerveau, agressivité, transmission. La rage coche presque tout. Pourquoi elle ne fait pas de horde ? Parce qu'elle tue, en quelques jours. Et parce qu'elle est mal fichue pour faire des pandémies : transmission par salive et morsure uniquement, incubation longue, et aucune transmission humain-humain par morsure ou salive n'a jamais été confirmée. Les seules transmissions interhumaines documentées passent par des greffes d'organes ou de tissus, des cas rarissimes : en décembre 2025, le CDC a décrit le quatrième événement de ce type aux États-Unis depuis 1978, un rein transplanté qui a tué son receveur ([MMWR](https://pmc.ncbi.nlm.nih.gov/articles/pmid/41343342)).
 
 Le zombie de Walking Dead, ce serait la rage si elle savait se tenir. Ce n'est pas le cas.
 
@@ -110,7 +110,7 @@ Si tu dois retenir une seule chose : le monstre n'a pas besoin d'être mort. Il 
 - OMS, [Rabies](https://www.who.int/news-room/fact-sheets/detail/rabies)
 - [Rabies](https://www.nature.com/articles/nrdp201791), *Nature Reviews Disease Primers*, 2017
 - [Social effects of rabies infection in male vampire bats](https://pmc.ncbi.nlm.nih.gov/articles/PMC9449815/), *Biology Letters*, 2022
-- Earnest et al., [Human-to-Human Rabies Transmission via Solid Organ Transplantation from a Donor with Undiagnosed Rabies, United States, October 2024-February 2025](https://cdc.gov/mmwr/volumes/74/wr/mm7439a1.htm), *MMWR*, 2025
+- Earnest et al., [Human-to-Human Rabies Transmission via Solid Organ Transplantation from a Donor with Undiagnosed Rabies, United States, October 2024-February 2025](https://pmc.ncbi.nlm.nih.gov/articles/pmid/41343342), *MMWR*, 2025
 - [Three-dimensional visualization and a deep-learning model reveal complex fungal parasite networks in behaviorally manipulated ants](https://www.pnas.org/doi/10.1073/pnas.1711673114), *PNAS*, 2017
 - [Species-specific ant brain manipulation by a specialized fungal parasite](https://link.springer.com/article/10.1186/s12862-014-0166-3), *BMC Evolutionary Biology*, 2014
 - [Behavioral biology of Toxoplasma gondii infection](https://parasitesandvectors.biomedcentral.com/articles/10.1186/s13071-020-04528-x), *Parasites & Vectors*, 2021
