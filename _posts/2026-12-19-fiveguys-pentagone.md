@@ -4,7 +4,7 @@ description: "À 17 ans, j'ai été élu chercheur du mois du Department of Defe
 lang: fr
 ref: fiveguys-pentagone
 category: bug-bounty
-date: 2026-12-19 22:00:00 +0100
+date: 2026-12-19 21:00:00 +0100
 tags: [hackerone, dod, psychologie]
 ---
 

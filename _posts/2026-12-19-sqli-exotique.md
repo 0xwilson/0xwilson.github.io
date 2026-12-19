@@ -4,7 +4,7 @@ description: "Quand une base entend autre chose que ce que tu as écrit : un quo
 lang: fr
 ref: sqli-exotique
 category: web
-date: 2026-12-19 22:00:00 +0100
+date: 2026-12-19 19:00:00 +0100
 tags: [sqli, psychologie]
 ---
 

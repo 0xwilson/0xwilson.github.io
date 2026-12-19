@@ -72,6 +72,10 @@ a {
   text-decoration: none;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .container {
   max-width: calc(var(--main-width) + var(--gap) * 2);
   min-height: 100vh;
@@ -707,6 +711,118 @@ a.tag:hover {
   white-space: nowrap;
 }
 
+/* ---------- featured post, section title, pagination ---------- */
+
+.featured {
+  margin: 0 0 26px;
+  padding: 26px 26px 22px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.featured-eyebrow {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.featured-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+  display: inline-block;
+}
+
+.featured-title {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
+
+.featured-title a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.featured-summary {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--content);
+}
+
+.featured-cta {
+  margin-top: 4px;
+  align-self: flex-start;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.featured-cta:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.section-title {
+  margin: 6px 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.page-btn {
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--primary);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: border-color var(--tr), opacity var(--tr);
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: var(--secondary);
+}
+
+.page-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.page-status {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--secondary);
+}
+
 /* ---------- footer ---------- */
 
 .footer {
@@ -824,6 +940,18 @@ a.tag:hover {
 
   .home-header p {
     font-size: 15.5px;
+  }
+
+  .featured {
+    padding: 20px 18px 18px;
+  }
+
+  .featured-title {
+    font-size: 20px;
+  }
+
+  .featured-summary {
+    font-size: 15px;
   }
 
   .post-entry {

@@ -92,6 +92,8 @@ Règles :
 ## Fonctionnalités du thème
 
 - Accueil : **filtre par catégorie** (chips avec compteurs, JS côté client, l'état est dans l'URL `?cat=web`, donc partageable). La catégorie affichée sous chaque titre est cliquable et renvoie vers l'accueil pré-filtré.
+- Accueil : **carte « Dernier article »** en tête (l'article le plus récent, visible seulement sur « Tous » et page 1), puis la liste des articles **paginée côté client** (`PER_PAGE = 3` dans `assets/js/blog.js`), avec boutons Précédent / Suivant, indicateur `Page 1 / 2` et paramètres d'URL `?cat=web&page=2`. L'article vedette est retiré de la liste pour éviter le doublon.
+- Les cartes de l'accueil n'affichent pas la date de publication (seule la page article la montre) : catégorie, temps de lecture et tags.
 - Page **Catégories** (`/categories/`, `/en/categories/`) : tous les articles rangés par catégorie, générée automatiquement à partir de `site.posts`.
 - **Menu responsive** : liens classiques sur desktop, bouton hamburger + panneau déroulant sous 720px.
 - Mode sombre mémorisé (`localStorage`), suit `prefers-color-scheme` par défaut.

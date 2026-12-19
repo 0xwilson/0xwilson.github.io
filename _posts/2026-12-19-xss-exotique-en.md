@@ -5,7 +5,7 @@ lang: en
 ref: xss-exotique
 category: web
 permalink: /en/posts/xss-exotique/
-date: 2026-12-19 22:00:00 +0100
+date: 2026-12-19 20:00:00 +0100
 tags: [xss, js, psychology]
 ---
 

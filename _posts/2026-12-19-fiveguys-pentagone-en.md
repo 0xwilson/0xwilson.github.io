@@ -5,7 +5,7 @@ lang: en
 ref: fiveguys-pentagone
 category: bug-bounty
 permalink: /en/posts/fiveguys-pentagone/
-date: 2026-12-19 22:00:00 +0100
+date: 2026-12-19 21:00:00 +0100
 tags: [hackerone, dod, psychology]
 ---
 

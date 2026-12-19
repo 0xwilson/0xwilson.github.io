@@ -5,7 +5,7 @@ lang: en
 ref: sqli-exotique
 category: web
 permalink: /en/posts/sqli-exotique/
-date: 2026-12-19 22:00:00 +0100
+date: 2026-12-19 19:00:00 +0100
 tags: [sqli, psychology]
 ---
 

@@ -4,7 +4,7 @@ description: "Oublie DOM, reflected, stored : ici on parle payloads. Des fonctio
 lang: fr
 ref: xss-exotique
 category: web
-date: 2026-12-19 22:00:00 +0100
+date: 2026-12-19 20:00:00 +0100
 tags: [xss, js, psychologie]
 ---
 

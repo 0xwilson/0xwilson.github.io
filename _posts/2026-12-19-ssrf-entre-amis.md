@@ -4,7 +4,7 @@ description: "Comment une URL un peu tordue a transformé le serveur d'un pote e
 lang: fr
 ref: ssrf-entre-amis
 category: web
-date: 2026-12-19 20:00:00 +0100
+date: 2026-12-19 18:00:00 +0100
 tags: [ssrf, psychologie]
 ---
 

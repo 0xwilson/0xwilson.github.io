@@ -22,20 +22,42 @@ layout: default
     {%- endif -%}
     {%- endfor %}
   </nav>
-  <div class="posts">
+
+  {%- assign featured = posts.first -%}
+  {%- assign feat_cat = featured.categories | first -%}
+  {%- assign feat_cat_label = feat_cat -%}
+  {%- for c in cats -%}{%- if c.id == feat_cat -%}{%- assign feat_cat_label = c[lang] -%}{%- endif -%}{%- endfor -%}
+  <article class="featured" id="featured" data-cat="{{ feat_cat | escape }}">
+    <p class="featured-eyebrow">{{ t.featured_label }}</p>
+    <h2 class="featured-title"><a href="{{ featured.url | relative_url }}">{{ featured.title }}</a></h2>
+    {%- if featured.description %}
+    <p class="featured-summary">{{ featured.description }}</p>
+    {%- endif %}
+    <div class="post-meta">
+      <span class="tag tag-cat">{{ feat_cat_label }}</span>
+      <span class="sep">·</span>
+      <span>{% include readingtime.html content=featured.content %} {{ t.min_read }}</span>
+      {%- if featured.tags.size > 0 %}
+      <span class="sep">·</span>
+      <span class="meta-tags">{% for tag in featured.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}</span>
+      {%- endif %}
+    </div>
+    <a class="featured-cta" href="{{ featured.url | relative_url }}">{{ t.read_post }} →</a>
+  </article>
+
+  <h2 class="section-title">{{ t.all_posts }}</h2>
+  <div class="posts" id="post-list">
     {%- for post in posts %}
     {%- assign cat = post.categories | first -%}
     {%- assign cat_label = cat -%}
     {%- for c in cats -%}{%- if c.id == cat -%}{%- assign cat_label = c[lang] -%}{%- endif -%}{%- endfor -%}
-    <article class="post-entry" data-cat="{{ cat | escape }}">
+    <article class="post-entry" data-cat="{{ cat | escape }}"{% if forloop.first %} data-featured="true"{% endif %}>
       <h2 class="entry-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
       <div class="post-meta">
         {%- if cat %}
-        <a class="tag tag-cat" href="?cat={{ cat | uri_escape }}">{{ cat_label }}</a>
+        <a class="tag tag-cat" href="?cat={{ cat | uri_escape }}" data-cat-link="{{ cat | escape }}">{{ cat_label }}</a>
         <span class="sep">·</span>
         {%- endif %}
-        <time datetime="{{ post.date | date_to_xmlschema }}">{% include date.html date=post.date lang=lang %}</time>
-        <span class="sep">·</span>
         <span>{% include readingtime.html content=post.content %} {{ t.min_read }}</span>
         {%- if post.tags.size > 0 %}
         <span class="sep">·</span>
@@ -48,6 +70,12 @@ layout: default
     </article>
     {%- endfor %}
   </div>
+
+  <nav class="pagination" id="pagination" aria-label="{{ t.pagination_label }}" hidden>
+    <button class="page-btn" id="page-prev" type="button">{{ t.pagination_prev }}</button>
+    <span class="page-status" id="page-status"></span>
+    <button class="page-btn" id="page-next" type="button">{{ t.pagination_next }}</button>
+  </nav>
   <p class="filter-empty" hidden>{{ t.filter_empty }}</p>
   {%- else %}
   <div class="empty">

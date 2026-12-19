@@ -5,7 +5,7 @@ lang: en
 ref: ssrf-entre-amis
 category: web
 permalink: /en/posts/ssrf-entre-amis/
-date: 2026-12-19 20:00:00 +0100
+date: 2026-12-19 18:00:00 +0100
 tags: [ssrf, psychology]
 ---
 
