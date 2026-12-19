@@ -1,4 +1,4 @@
-# r0st0v4.github.io
+# 0xwilson.github.io
 
 Blog perso cybersécurité — bilingue FR / EN, thème maison dans le style PaperMod (Hugo), Jekyll natif GitHub Pages (zéro CI).
 
