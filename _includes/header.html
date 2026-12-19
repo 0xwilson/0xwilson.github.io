@@ -8,9 +8,6 @@
 {%- assign other_home_page = site.pages | where: "lang", other_lang | where: "layout", "home" | first -%}
 {%- assign other_home_url = other_home_page.url | default: '/en/' -%}
 
-{%- assign about_page = site.pages | where: "lang", cur_lang | where: "ref", "about" | first -%}
-{%- assign about_url = about_page.url | default: home_url -%}
-
 {%- assign categories_page = site.pages | where: "lang", cur_lang | where: "ref", "categories" | first -%}
 {%- assign categories_url = categories_page.url | default: home_url -%}
 
@@ -36,7 +33,6 @@
       <ul class="menu" id="site-menu">
         <li><a href="{{ home_url | relative_url }}"{% if page.layout == 'home' %} class="is-active" aria-current="page"{% endif %}>{{ t.nav_posts }}</a></li>
         <li><a href="{{ categories_url | relative_url }}"{% if page.ref == 'categories' %} class="is-active" aria-current="page"{% endif %}>{{ t.nav_categories }}</a></li>
-        <li><a href="{{ about_url | relative_url }}"{% if page.ref == 'about' %} class="is-active" aria-current="page"{% endif %}>{{ t.nav_about }}</a></li>
         <li class="menu-rss"><a href="{{ '/feed.xml' | relative_url }}">{{ t.nav_rss }}</a></li>
       </ul>
       <div class="nav-actions">

@@ -25,8 +25,6 @@ en/index.html        accueil EN   -> /en/         (filtre : /en/?cat=web)
 categories.html      catégories FR -> /categories/
 en/categories.html   catégories EN -> /en/categories/
 themes.html          ancienne URL /themes/ -> redirige vers /categories/
-about.md             à propos FR  -> /about/
-en/about.md          à propos EN  -> /en/about/
 404.html             page 404
 _posts/              les articles (FR et EN)
 ```
