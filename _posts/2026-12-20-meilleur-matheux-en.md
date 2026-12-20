@@ -16,11 +16,13 @@ Nobody computes √324 in zero milliseconds.
 
 ![My profile on smartestcountry.com]({{ '/assets/img/smartestcountry-profil.png' | relative_url }})
 
-I found a very friendly little quiz site, [smartestcountry.com](https://smartestcountry.com/), and I cheated on it. Not with a movie hack: I replaced my browser with a Node script that speaks the same WebSocket as the page. Thirty lines of nothing much, and now I'm the world's best mathematician.
+I found a very friendly little quiz site, [smartestcountry.com](https://smartestcountry.com/), and I cheated on it. Not with a movie hack: I replaced my browser with a Node script that speaks the same WebSocket as the page. Thirty lines of nothing much, and now I'm the world's best mathematician. And no, I didn't warn the creator before publishing: more on that at the bottom.
 
 ## The game, and why it's tempting
 
-How smartestcountry.com works: you get paired with a random stranger somewhere in the world, five questions, and every right answer scores for your country. Math questions are generated fresh for every match, easy to hard. Countries are ranked with a chess-style rating. The site's own footer says the opposite, "ranked by share of correct answers", and both numbers sit side by side on the profile: nobody managed to settle it, except me.
+How smartestcountry.com works: you get paired with a random stranger somewhere in the world, five questions, and every right answer scores for your country. Math questions are generated fresh for every match, easy to hard. Countries are ranked with a chess-style rating. The site's footer says "ranked by share of correct answers", the math mode says "chess style rating": both numbers sit side by side on the profile, and the site never seems to have decided which one counts.
+
+Its terms of use, on the other hand, are clear: "Do not use scripts, bots or anything else that answers for you or plays many games automatically." I quote them because I broke them 24 times.
 
 One detail changes everything: the site doesn't rank you. It ranks France. Every right answer feeds the country's stats.
 
@@ -42,7 +44,7 @@ The client is JavaScript, so it's optional. I plugged a WebSocket client into th
 
 First try: the server sends me the question in plain text, I answer right, I send `ms: 1`, and the score announces 750 points for the game (150 per question). A win. And the server proudly replies: `rating was 1200, now 1200`. Nothing in the stats. Flat. I chained four wins, four times 1200 → 1200 in my logs.
 
-The server does what the client doesn't: it clocks the gap itself between sending the question and receiving the answer. Rejected at 400 real ms, accepted at 550. So the threshold sits around 500 ms. The whole trick is then one line: I wait 580 to 620 ms (a human reading and clicking, plausible), then declare `ms: 1`. The server accepts, pays 150 points per question, 750 per game.
+The server does what the client doesn't: it clocks the gap itself between sending the question and receiving the answer. Sent too fast, the answer is rejected: flat rating, nothing in the stats. With about half a second of waiting, it goes through. I never measured the threshold more precisely than those two tries. The whole trick is then one line: I wait 580 to 620 ms (a human reading and clicking, plausible), then declare `ms: 1`. The server accepts, pays 150 points per question, 750 per game.
 
 And Elo follows. K = 40, so +40 × (1 - E) per game: against a ghost my level, +15 to +20 every time. All that's left is to keep going.
 
@@ -62,7 +64,7 @@ The whole client fits in about thirty lines. Same messages, same cookies (masked
 // node >= 22, npm i ws
 import WS from 'ws';
 
-const COOKIE = 'sc_pass=2f445a…; __Host-sc=198d4f…';
+const COOKIE = 'sc_pass=…; __Host-sc=…';
 const ws = new WS('wss://smartestcountry.com/ws?lang=fr&mode=math', {
   headers: { Cookie: COOKIE, Origin: 'https://smartestcountry.com' },
 });
@@ -111,8 +113,8 @@ ws.on('message', async d => {
   const m = JSON.parse(d);
   if (m.type === 'hi') return play();
   if (m.type === 'q') {
-    const c = solve(m) ?? Math.floor(Math.random() * 4);           // the ?? got used once
-    await new Promise(r => setTimeout(r, 580 + Math.random() * 40)); // > server threshold (~500 ms)
+    const c = solve(m) ?? Math.floor(Math.random() * 4);           // random pick if the solver finds nothing (happened once)
+    await new Promise(r => setTimeout(r, 580 + Math.random() * 40)); // human-plausible wait, above the server's check
     ws.send(JSON.stringify({ type: 'a', i: m.i, c, ms: 1 }));       // declared ms → 150 pts
     return;
   }
@@ -126,6 +128,8 @@ ws.on('message', async d => {
 
 Nothing magic here: same endpoint, same cookies, same messages. A WebSocket client replacing the browser. The only "exploit" in all this is that the `ms` used to compute points is a value the client chooses.
 
+A word of warning if you ever run this: `Function()` executes text supplied by the server. Here it's the game's server, but a compromised or malicious site would get its code running on your machine. Run it in a VM, or swap it for a proper expression parser.
+
 ## I am terrible at math
 
 It bears repeating, because it's the whole joke: the script doesn't make me good at math. It runs the question's text. `x + 298 = 595`, `2⁹`, `√324`, `15% of 160`, arithmetic, geometric and Fibonacci sequences. Ten lines of `Function()` and one `Math.sqrt`, done.
@@ -134,21 +138,11 @@ Me, I can't solve `x + 298 = 595` without thinking, and even then, with doubt. T
 
 ## The opponents
 
-The best part of the whole thing isn't the Elo. It's the other players. 24 games, 10 countries, ghosts you don't pick and that the matchmaker tunes to my rating as I climb.
-
 ![The opponents of the run]({{ '/assets/img/sc-countries-en.png' | relative_url }})
 
-Japan is the most consistent opponent, by a mile: five games, five times 25/25, a 710-point average, and a 16-point gap between its worst and best performance (704 to 720). Never a miss, never an off game. A machine. It also gave me the only close matches: JP 1332 scored 710, our highest opponent total of the run against our 750, and JP 1291 scored 720, our smallest margin. Even perfect, the Japanese lost by 30 to 45 points. We didn't win on knowledge, we won on the declared clock: 150 points per right answer for us, about 142 for them.
+The best part of the whole thing isn't the Elo, it's the opponents: 24 games, 10 countries. First thing to settle: the "random stranger" isn't live. The site handles both (`kind: 'live'` or `'ghost'`), but all 24 of my games were against ghosts, those recorded players the privacy policy says a finished match can be replayed as. Hence Uruguay: two games against the same ghost at 1274, exactly 4/5 and 535 points both times, because a replay replays the same match. The matchmaker picks a ghost whose rating matches mine, and the gains flatten as I climb (+24 against JP 1454, +4 against UY 1274 at the end of the run).
 
-China has the same game volume, with a huge air pocket. 23/25 overall, and one game against China 1219 that ends 3/5 and 383 points, two questions missed. The other four Chinese players were 5/5. The only country that truly fell apart.
-
-Indonesia, the highest-rated opponent of the run (1424), ended with the worst score: 3/5, 429 points. Rating doesn't play the game.
-
-Uruguay is the funniest one: two games, both against the same ghost at 1274, exactly 4/5 and 535 points both times. Same score, same number of right answers, down to the digit. Naturally: it's a replay. A ghost replays a recorded match.
-
-And India, the highest Elo I faced (1473), 4/5 and 576 points. Solid, not perfect.
-
-The raw tally: us 120/120 (100%), them 108/120 (90%). The knowledge gap is tiny. The score gap, 3,082 points (17,893 against 14,811), comes almost entirely from 150 points per right answer against about 142 for them.
+The most consistent is Japan: five games, five times 25/25, 704 to 720 points, never a miss. It gave me the only close matches, 750-720 and 750-710, where knowledge separated nothing (5/5 on both sides) and the 30 to 40-point gap came from the declared clock: 150 points per right answer for me, about 142 for them. Elsewhere, more contrast: China ends 23/25 with a 3/5 at 383 points, Indonesia (1424) 3/5 at 429, and India, the highest-rated opponent of the run (1473), 4/5 at 576. Raw tally: us 120/120 and 17,893 points, them 108/120 and 14,811. The detail that explains 17,893 instead of 18,000: the first nine games still declared the real elapsed time (147 to 149 points per answer), the last fifteen paid 150. And of the 3,082-point gap, about 1,800 come from the 12 extra right answers, the rest from the higher average per right answer (149 against 137).
 
 ## What it says about the site
 
@@ -157,9 +151,27 @@ The rest of the site is sound, and that's what makes the whole thing funny. Serv
 The problem isn't the WebSocket. It's the threat model: the server trusts the client on timing. Two weaknesses, really:
 
 - the `ms` declared with the answer is taken at face value to compute the score, so 150 points are guaranteed per question;
-- the real-time check is only a floor around 500 ms: any script that waits 600 ms clears it, and the math anti-cheat (the "you left the page" message, counted wrong) relies on the client reporting itself. A script never reports itself.
+- the real-time check is only a floor: any script that waits a bit clears it, and the math anti-cheat (the "you left the page" message, counted wrong) relies on the client reporting itself. A script never reports itself.
 
-The fix is three lines: compute the score from the server clock, ignore or clamp the declared `ms`, reject impossible times. The only glaring clue left on the profile is "Fastest correct answer: 0.0s". No human does that.
+The only glaring clue left on the profile is "Fastest correct answer: 0.0s". No human does that.
+
+## The fix, in detail
+
+The server already has everything it needs: it knows when it sends `q`, when it receives `a`, and which answer is right. It just needs to use that for the score.
+
+**Score from the server clock.** The server records `t0` when the question goes out and `t1` when the answer comes in. `elapsed = t1 - t0` includes network latency, so it's an upper bound on the time actually spent on the client: perfect for capping the bonus. Compute points from `elapsed` (or from `max(declared ms, elapsed - margin)`), and clamp the result between 100 and 150. So slow connections aren't punished, two options: measure RTT with ping/pong and subtract it, or allow a fixed 100 to 150 ms margin. With that, `ms: 1` buys nothing: you really have to answer in 600 ms to get 150 points. Latency stops being a blind spot and becomes part of the measurement.
+
+**Reject impossible answers, don't just ignore them.** An answer arriving less than 250 ms after the question is a bot (or a one-in-four guess). Count it wrong instead of paying 100, and log it.
+
+**Stop card replays.** The HMAC prevents editing, not replay: my final card is a chain of 24 games, and replaying an old card overwrites the progression (that's how I lost my general rating, then got it back). A server-signed game counter, or a single-use nonce issued in `start` and checked in `end`, is enough to reject branches. Better: keep the ranked rating server-side, and rate-limit by IP hash, which the site already says it does for anti-cheat. 24 wins at 100%, 100% accuracy and a 0.0s record are detectable.
+
+**Away protection.** It relies on a message the client sends when the page loses focus. A script never sends it. Server-side, you can't see a hidden tab: you can only reject out-of-time answers and rely on the fixed real-time check. Away protection stays a rule for honest humans, not a defense.
+
+None of this requires rewriting the site. The server already has the send time, the receive time and the correct answers.
+
+## Disclosure
+
+I didn't warn the creator before publishing. The site shows a contact address in its footer; I didn't use it, and I didn't ask for permission. That's the opposite of the SSRF article, where my friend gave his go-ahead before I wrote a word. Here, the site is a small project, its terms of use explicitly ban scripts, and I published the full script and the flaw anyway while the live `app.js` hadn't changed at the time of writing. If I had to do it again: an email to the creator first, with the PoC, then the article after the fix. If you're the creator and you stumble on this: the fix is described just above, and you can reach me through [my GitHub profile](https://github.com/0xwilson).
 
 ## Bottom line
 
@@ -170,6 +182,7 @@ So yes, on paper I became the world's best mathematician with a thirty-line scri
 **Sources**
 
 - [smartestcountry.com](https://smartestcountry.com/), the game and its modes
+- [Terms of use](https://smartestcountry.com/terms) and [privacy policy](https://smartestcountry.com/privacy), December 2026
 - [app.js](https://smartestcountry.com/app.js), WebSocket client, protocol, signed card, score computation
 - [i18n/en.json](https://smartestcountry.com/i18n/en.json), mode, rating and away texts
 - Profile `/u/Willyboy` on smartestcountry.com (screenshot from 20 December 2026)
