@@ -16,7 +16,7 @@ Nobody computes √324 in zero milliseconds.
 
 ![My profile on smartestcountry.com]({{ '/assets/img/smartestcountry-profil.png' | relative_url }})
 
-I found a very friendly little quiz site, [smartestcountry.com](https://smartestcountry.com/), and I cheated on it. Not with a movie hack: I replaced my browser with a Node script that speaks the same WebSocket as the page. Thirty lines of nothing much, and now I'm the world's best mathematician. And no, I didn't warn the creator before publishing: more on that at the bottom.
+I found a very friendly little quiz site, [smartestcountry.com](https://smartestcountry.com/), and I cheated on it. Not with a movie hack: I replaced my browser with a Node script that speaks the same WebSocket as the page. Thirty lines of nothing much, and now I'm the world's best mathematician.
 
 ## The game, and why it's tempting
 
@@ -168,10 +168,6 @@ The server already has everything it needs: it knows when it sends `q`, when it 
 **Away protection.** It relies on a message the client sends when the page loses focus. A script never sends it. Server-side, you can't see a hidden tab: you can only reject out-of-time answers and rely on the fixed real-time check. Away protection stays a rule for honest humans, not a defense.
 
 None of this requires rewriting the site. The server already has the send time, the receive time and the correct answers.
-
-## Disclosure
-
-I didn't warn the creator before publishing. The site shows a contact address in its footer; I didn't use it, and I didn't ask for permission. That's the opposite of the SSRF article, where my friend gave his go-ahead before I wrote a word. Here, the site is a small project, its terms of use explicitly ban scripts, and I published the full script and the flaw anyway while the live `app.js` hadn't changed at the time of writing. If I had to do it again: an email to the creator first, with the PoC, then the article after the fix. If you're the creator and you stumble on this: the fix is described just above, and you can reach me through [my GitHub profile](https://github.com/0xwilson).
 
 ## Bottom line
 

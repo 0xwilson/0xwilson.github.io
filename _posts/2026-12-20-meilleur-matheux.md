@@ -15,7 +15,7 @@ Personne ne calcule √324 en zéro milliseconde.
 
 ![Mon profil sur smartestcountry.com]({{ '/assets/img/smartestcountry-profil.png' | relative_url }})
 
-J'ai trouvé un site de quiz trop sympa, [smartestcountry.com](https://smartestcountry.com/), et j'ai triché dessus. Pas avec un exploit de film : j'ai remplacé mon navigateur par un script Node qui parle le même WebSocket que la page. Trente lignes de rien du tout, et le meilleur matheux du monde, c'est moi. Et non, je n'ai pas prévenu le créateur avant de publier : j'y reviens en bas de l'article.
+J'ai trouvé un site de quiz trop sympa, [smartestcountry.com](https://smartestcountry.com/), et j'ai triché dessus. Pas avec un exploit de film : j'ai remplacé mon navigateur par un script Node qui parle le même WebSocket que la page. Trente lignes de rien du tout, et le meilleur matheux du monde, c'est moi.
 
 ## Le jeu, et pourquoi c'est tentant
 
@@ -167,10 +167,6 @@ Le serveur a déjà tout ce qu'il faut : il sait quand il envoie `q`, quand il r
 **L'anti-away.** Il repose sur un message que le client envoie quand la page perd le focus. Un script ne l'envoie jamais. Côté serveur, impossible de voir un onglet caché : on peut seulement refuser les réponses hors délai et s'appuyer sur le contrôle de temps réel corrigé. L'anti-away reste une règle pour les humains honnêtes, pas une défense.
 
 Rien de tout ça ne demande de réécrire le site. Le serveur a déjà l'heure d'envoi, l'heure de réception et les bonnes réponses.
-
-## Divulgation
-
-Je n'ai pas prévenu le créateur avant de publier. Le site affiche une adresse de contact en pied de page ; je ne m'en suis pas servi, et je n'ai demandé aucune autorisation. C'est l'inverse de l'article SSRF, où mon pote avait donné son accord avant que j'écrive quoi que ce soit. Ici, le site est un petit projet, ses conditions d'utilisation interdisent explicitement les scripts, et j'ai quand même publié le script complet et la faille alors que le `app.js` en ligne n'avait pas bougé au moment d'écrire ces lignes. Si c'était à refaire : un mail au créateur d'abord, avec le PoC, puis l'article après le correctif. Si tu es le créateur et que tu passes par ici : le correctif est décrit juste au-dessus, et je suis joignable via [mon profil GitHub](https://github.com/0xwilson).
 
 ## Bilan
 
