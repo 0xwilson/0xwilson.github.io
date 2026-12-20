@@ -1,4 +1,9 @@
-{%- assign words = include.content | strip_html | number_of_words -%}
-{%- assign minutes = words | divided_by: 180 -%}
+{%- comment -%} Temps de lecture : texte seul (liste de sources exclue), ~200 mots/min {%- endcomment -%}
+{%- assign body = include.content -%}
+{%- assign body = body | split: "<strong>Sources</strong>" | first -%}
+{%- assign body = body | split: "<strong>Pour aller plus loin</strong>" | first -%}
+{%- assign body = body | split: "<strong>Further reading</strong>" | first -%}
+{%- assign words = body | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 -%}
 {%- if minutes < 1 -%}{%- assign minutes = 1 -%}{%- endif -%}
 {{- minutes -}}
