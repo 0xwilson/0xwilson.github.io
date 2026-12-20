@@ -57,77 +57,19 @@ Mon tout premier essai s'est fait avec une carte vide. Résultat : mon rating g�
 
 ## Le script, en gros
 
-Le client complet tient en une trentaine de lignes. Mêmes messages, mêmes cookies (masqués ici), même endpoint que la page :
+Plutôt que de coller le client complet, voilà ce qu'il fait, en cinq étapes :
 
-```js
-// node >= 22, npm i ws
-import WS from 'ws';
-
-const COOKIE = 'sc_pass=…; __Host-sc=…';
-const ws = new WS('wss://smartestcountry.com/ws?lang=fr&mode=math', {
-  headers: { Cookie: COOKIE, Origin: 'https://smartestcountry.com' },
-});
-let card = ''; // la dernière carte signée reçue
-
-const sup = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
-const num = s => parseFloat(String(s).replace(/\s/g,'').replace(',','.').replace('−','-'));
-const clean = p => p.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => '^(' + [...m].map(c => sup[c]).join('') + ')')
-  .replace(/−/g,'-').replace(/×/g,'*').replace(/÷/g,'/').replace(/\^/g,'**')
-  .replace(/√(\d+)/g,'Math.sqrt($1)');
-
-function solve(m) {
-  const ch = m.choices.map(c => c.t);
-  const pick = v => { for (let i=0;i<ch.length;i++) if (Math.abs(num(ch[i])-v) < 1e-6) return i; return null; };
-  if (m.qk === 'pct') return pick(m.args[0] * m.args[1] / 100);   // 15 % de 160
-  let p = (m.prompt || '').trim();
-  if (m.qk === 'next' || /^[\d\s,.?]+$/.test(p)) {                 // suites
-    const a = p.match(/\d+/g).map(Number), n = a.length;
-    const d = a.slice(1).map((v,i) => v - a[i]);
-    const r = a[1] / a[0];
-    if (a.every((v,i) => i === 0 || Math.abs(v - a[i-1]*r) < 1e-9)) return pick(a[n-1] * r);
-    if (d.every(x => x === d[0])) return pick(a[n-1] + d[0]);
-    if (a.slice(2).every((v,i) => v === a[i]+a[i+1])) return pick(a[n-1] + a[n-2]);
-    if (d.slice(1).every((v,i) => v - d[i] === d[1] - d[0])) return pick(a[n-1] + d[n-2] + d[1]-d[0]);
-    return null;
-  }
-  p = clean(p);
-  if (/=\s*\?$/.test(p)) {                                          // calcul direct
-    const v = Function('return (' + p.replace(/=\s*\?$/, '') + ')')();
-    let i = pick(v);
-    if (i == null && ch.every(t => /%$/.test(t))) i = pick(v * 100); // "4/5 = ?" → 80 %
-    return i;
-  }
-  if (p.includes('=') && /x/.test(p)) {                             // ax+b = cx+d : f(0) et f(1) suffisent
-    const [L, R] = p.split('=').map(s => s.replace(/(\d)x/g,'$1*x').replace(/x(\d)/g,'x*$1').trim());
-    const f = x => Function('x', 'return (' + L + ')-(' + R + ')')(x);
-    const b = f(0), a = f(1) - b;
-    return a ? pick(-b / a) : null;
-  }
-  return null;
-}
-
-const play = () => ws.send(JSON.stringify({ type: 'play', seen: '', card }));
-
-ws.on('message', async d => {
-  const m = JSON.parse(d);
-  if (m.type === 'hi') return play();
-  if (m.type === 'q') {
-    const c = solve(m) ?? Math.floor(Math.random() * 4);           // au hasard si le solveur ne trouve rien (arrivé une fois)
-    await new Promise(r => setTimeout(r, 580 + Math.random() * 40)); // attente plausible, au-dessus du contrôle serveur
-    ws.send(JSON.stringify({ type: 'a', i: m.i, c, ms: 1 }));       // ms déclaré → 150 pts
-    return;
-  }
-  if (m.type === 'end') {
-    card = m.card;                                                   // empile le rating
-    console.log(m.result, `${m.you.correct}-${m.opp.correct}`, m.you.score, m.rating);
-    setTimeout(play, 700);                                           // enchaîne
-  }
-});
+```text
+1. se connecter au WebSocket du site avec ses cookies
+2. à chaque question : résoudre le texte (calcul, pourcentage, suite, équation)
+3. attendre un délai plausible pour un humain
+4. répondre { type: 'a', i, c, ms: 1 }
+5. à la fin : garder la nouvelle carte signée, relancer une partie
 ```
 
-Rien de magique : même endpoint, mêmes cookies, mêmes messages. Un client WebSocket qui remplace le navigateur. Le seul « exploit » là-dedans, c'est que le `ms` qui sert à calculer les points est une valeur que le client choisit.
+Le solveur tient en une trentaine de lignes : il convertit le texte de la question en expression (les exposants Unicode, `×`, `÷`, `√`), repère les pourcentages et les suites (arithmétiques, géométriques, Fibonacci), et pour une équation du type `ax + b = cx + d` évalue la différence en `x = 0` et `x = 1` pour retrouver la solution. Le reste du client n'est que du WebSocket : mêmes messages, mêmes cookies, même endpoint que la page. Rien de magique, et rien qui soit du « hacking » au sens réseau : le seul exploit, c'est que le `ms` qui sert à calculer les points est une valeur que le client choisit.
 
-Petit avertissement pour qui voudrait le lancer : `Function()` exécute du texte fourni par le serveur. Ici, c'est le serveur du jeu, mais un site compromis ou malveillant ferait tourner son code sur ta machine. À lancer dans une VM, ou à remplacer par un vrai parseur d'expressions.
+Un détail au passage : le solveur exécutait le texte de la question avec `Function()`. Ici, c'est le serveur du jeu, mais un site compromis ferait tourner son code sur ta machine. À refaire, je mettrais un vrai parseur d'expressions, ou une VM.
 
 ## Je suis une merde en maths
 
